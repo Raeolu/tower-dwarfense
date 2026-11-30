@@ -4,7 +4,7 @@
 [ext_resource type="PackedScene" uid="uid://dp71a0m6irrn7" path="res://Scenes/PlayerScenes/player.tscn" id="2_po2ia"]
 [ext_resource type="PackedScene" uid="uid://c7acycxtn1ut6" path="res://Scenes/Resource Objects/ore.tscn" id="2_wywc6"]
 [ext_resource type="Script" uid="uid://kwk0to38nr45" path="res://Scripts/World/day_night_cycle.gd" id="3_daynight"]
-[ext_resource type="PackedScene" path="res://Scenes/Testing/wave_spawner.tscn" id="4_spawner"]
+[ext_resource type="PackedScene" uid="uid://diqon6s12avlx" path="res://Scenes/Testing/wave_spawner.tscn" id="4_spawner"]
 [ext_resource type="PackedScene" uid="uid://ctjlwoyguekd4" path="res://Scenes/UI Scenes/wave_ui.tscn" id="5_waveui"]
 [ext_resource type="PackedScene" path="res://Scenes/UI Scenes/day_night_ui.tscn" id="6_daynightui"]
 [ext_resource type="Script" uid="uid://bxpns882d250k" path="res://Scripts/EnemyScripts/wave_data.gd" id="7_wavedata"]
@@ -53,6 +53,7 @@ enemy_groups = Array[ExtResource("8_enemygroup")]([SubResource("Resource_15ag8")
 resource_local_to_scene = true
 resource_name = "20x Simple"
 script = ExtResource("8_enemygroup")
+enemy_type = 1
 count = 20
 
 [sub_resource type="Resource" id="Resource_liire"]
@@ -73,6 +74,7 @@ enemy_groups = Array[ExtResource("8_enemygroup")]([SubResource("Resource_ns1pm")
 resource_local_to_scene = true
 resource_name = "30x Simple"
 script = ExtResource("8_enemygroup")
+enemy_type = 1
 count = 30
 
 [sub_resource type="Resource" id="Resource_yp2lj"]
@@ -112,16 +114,17 @@ ore_scene = ExtResource("2_wywc6")
 ore_chance = 0.5
 
 [node name="Path3D" type="Path3D" parent="TerrainGenerator" unique_id=231850731]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
 curve = SubResource("Curve3D_po2ia")
 debug_custom_color = Color(1, 0.18431373, 0, 1)
 
 [node name="Path3D2" type="Path3D" parent="TerrainGenerator" unique_id=1157723089]
-transform = Transform3D(-0.50000006, 0, -0.8660254, 0, 1, 0, 0.8660254, 0, -0.50000006, 0, 0, 0)
+transform = Transform3D(-0.50000006, 0, -0.8660254, 0, 1, 0, 0.8660254, 0, -0.50000006, 0, 1, 0)
 curve = SubResource("Curve3D_po2ia")
 debug_custom_color = Color(1, 0.18431373, 0, 1)
 
 [node name="Path3D3" type="Path3D" parent="TerrainGenerator" unique_id=835625455]
-transform = Transform3D(-0.5, 0, 0.8660254, 0, 1, 0, -0.8660253, 0, -0.50000006, 0, 0, 0)
+transform = Transform3D(-0.5, 0, 0.8660254, 0, 1, 0, -0.8660253, 0, -0.50000006, 0, 1, 0)
 curve = SubResource("Curve3D_po2ia")
 debug_custom_color = Color(1, 0.18431373, 0, 1)
 
@@ -152,7 +155,8 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -20.63963, 1.0000057, 92.6971
 
 [node name="DayNightCycle" type="Node" parent="." unique_id=1325779403 node_paths=PackedStringArray("sun", "moon", "world_environment", "wave_spawner")]
 script = ExtResource("3_daynight")
-start_time = 0.0
+day_length = 60.0
+night_length = 60.0
 sun = NodePath("../DirectionalLight3D")
 moon = NodePath("../Moon")
 world_environment = NodePath("../WorldEnvironment")

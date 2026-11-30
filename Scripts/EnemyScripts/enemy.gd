@@ -24,8 +24,7 @@ func set_path(new_path: Path3D) -> void:
 
 
 func take_damage(_num) -> void:
-	# queue_free()
-	pass
+	queue_free()
 
 
 func _physics_process(delta: float) -> void:
