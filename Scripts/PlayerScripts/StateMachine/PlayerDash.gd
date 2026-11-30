@@ -15,6 +15,8 @@ var is_signal_connected = false
 func enter():
 	pickaxe_hitbox.monitoring = true
 	player.coyote_timer = 0.0
+	player.wall_coyote_timer = 0.0
+	player.last_wall_normal = Vector3.ZERO
 	dash_direction = player.direction
 	player.velocity = dash_direction * dash_velocity
 	start_dash_cooldown()

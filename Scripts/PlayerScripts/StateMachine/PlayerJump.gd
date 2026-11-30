@@ -6,10 +6,16 @@ var jump_cut_applied: bool = false
 func enter() -> void:
 	jump_cut_applied = false
 	player.coyote_timer = 0.0
-	player.velocity.y = player.jump_velocity
-	
+	if player.consume_double_jump_request():
+		player.velocity.y = player.double_jump_velocity
+	else:
+		player.velocity.y = player.jump_velocity
+
 	if player.anim_player != null:
+		var restart_anim: bool = player.anim_player.current_animation == "JUMP"
 		player.anim_player.play("JUMP", 0.2)
+		if restart_anim:
+			player.anim_player.seek(0.0, true)
 
 
 func physics_update(delta: float) -> void:
@@ -23,10 +29,15 @@ func physics_update(delta: float) -> void:
 	player.apply_horizontal_movement(delta)
 	player.rotate_to_direction(player.direction)
 
-	# Wall jump if touching a wall in mid-air
-	if not player.is_on_floor() and player.is_on_wall() and Input.is_action_just_pressed("jump"):
-		transition.emit("WallJump")
-		return
+	# Wall jump (including wall coyote time) or double jump in mid-air
+	if Input.is_action_just_pressed("jump"):
+		if player.can_wall_jump():
+			transition.emit("WallJump")
+			return
+		elif player.can_double_jump():
+			player.trigger_double_jump()
+			transition.emit("Jump")
+			return
 
 	# Other transitions
 	if Input.is_action_just_pressed("attack"):

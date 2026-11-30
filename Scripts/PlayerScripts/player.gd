@@ -16,29 +16,89 @@ class_name Player
 ## Grace time (in seconds) after walking off a ledge during which the player can still jump.
 @export var coyote_time: float = 0.15
 
+@export var double_jump_velocity: float = 6.0
+## Number of extra mid-air jumps allowed before touching the floor or wall-jumping.
+@export var max_air_jumps: int = 1
+
 @export var wall_jump_velocity: float = 6.0
-@export var wall_jump_pushback: float = 7.0
-@export var wall_jump_control_lock_time: float = 0.15
+@export var wall_jump_pushback: float = 3.0
+@export var wall_jump_parallel_speed: float = 6.0
+@export var wall_jump_control_lock_time: float = 0.1
+@export var wall_coyote_time: float = 0.15
 
 var direction: Vector3 = Vector3.ZERO
 var can_dash: bool = true
 ## See miro for Celeste example
 var coyote_timer: float = 0.0
+var wall_coyote_timer: float = 0.0
+var last_wall_normal: Vector3 = Vector3.ZERO
+var air_jumps_remaining: int = 0
+var _pending_double_jump: bool = false
 
 @onready var anim_player = $Visuals/dwarf/AnimationPlayer
 @onready var camera_pivot: Node3D = $CameraPivot
 
-func _physics_process(delta: float) -> void:
-	# Update coyote timer based on floor state.
-	if is_on_floor():
-		coyote_timer = coyote_time
-	else:
-		coyote_timer = max(0.0, coyote_timer - delta)
 
+func _ready() -> void:
+	air_jumps_remaining = max_air_jumps
+
+
+func _physics_process(delta: float) -> void:
 	# Get the input direction.
 	var input_dir := Input.get_vector("left", "right", "up", "down")
 	direction = (camera_pivot.global_basis * Vector3(input_dir.x, 0.0, input_dir.y)).normalized()
 	move_and_slide()
+
+	# Update floor coyote timer and refresh air jumps when grounded.
+	if is_on_floor():
+		coyote_timer = coyote_time
+		air_jumps_remaining = max_air_jumps
+		wall_coyote_timer = 0.0
+		last_wall_normal = Vector3.ZERO
+	else:
+		coyote_timer = max(0.0, coyote_timer - delta)
+
+		if is_on_wall():
+			var wall_normal := get_wall_normal()
+			if Vector3(wall_normal.x, 0.0, wall_normal.z).length_squared() > 0.001:
+				last_wall_normal = wall_normal
+				wall_coyote_timer = wall_coyote_time
+		else:
+			wall_coyote_timer = max(0.0, wall_coyote_timer - delta)
+			if wall_coyote_timer <= 0.0:
+				last_wall_normal = Vector3.ZERO
+
+
+func get_wall_jump_normal() -> Vector3:
+	if is_on_wall():
+		return get_wall_normal()
+	if wall_coyote_timer > 0.0:
+		return last_wall_normal
+	return Vector3.ZERO
+
+
+func can_wall_jump() -> bool:
+	return not is_on_floor() and Vector3(get_wall_jump_normal().x, 0.0, get_wall_jump_normal().z).length_squared() > 0.001
+
+
+func can_double_jump() -> bool:
+	return air_jumps_remaining > 0
+
+
+func trigger_double_jump() -> void:
+	air_jumps_remaining = max(0, air_jumps_remaining - 1)
+	_pending_double_jump = true
+
+
+func consume_double_jump_request() -> bool:
+	if _pending_double_jump:
+		_pending_double_jump = false
+		return true
+	return false
+
+
+func refresh_air_jumps() -> void:
+	air_jumps_remaining = max_air_jumps
 
 
 func apply_gravity(delta: float, gravity_multiplier: float = 1.0) -> void:

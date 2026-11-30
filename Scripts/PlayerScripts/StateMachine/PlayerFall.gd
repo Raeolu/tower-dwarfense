@@ -12,14 +12,17 @@ func physics_update(delta: float) -> void:
 	player.rotate_to_direction(player.direction)
 
 	# Coyote time jump: look at miro for more info
-	if Input.is_action_just_pressed("jump") and player.coyote_timer > 0.0:
-		transition.emit("Jump")
-		return
-
-	# Wall jump when touching a wall in the air.
-	if player.is_on_wall() and Input.is_action_just_pressed("jump"):
-		transition.emit("WallJump")
-		return
+	if Input.is_action_just_pressed("jump"):
+		if player.coyote_timer > 0.0:
+			transition.emit("Jump")
+			return
+		elif player.can_wall_jump():
+			transition.emit("WallJump")
+			return
+		elif player.can_double_jump():
+			player.trigger_double_jump()
+			transition.emit("Jump")
+			return
 
 	if Input.is_action_just_pressed("attack"):
 		transition.emit("Attack")
