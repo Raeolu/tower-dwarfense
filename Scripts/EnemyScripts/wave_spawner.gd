@@ -20,6 +20,7 @@ enum _State {
 @export var auto_start: bool = true
 @export_range(0.0, 60.0, 0.5, "or_greater", "suffix:s") var delay_between_waves: float = 5.0
 @export var wait_for_wave_clear: bool = false
+@export var auto_next_wave: bool = true
 
 @export var simple_enemy_scene: PackedScene = preload("res://Scenes/Testing/enemy.tscn")
 @export var fast_enemy_scene: PackedScene = preload("res://Scenes/Testing/enemy_fast_example.tscn")
@@ -127,16 +128,17 @@ func _get_scene_for_type(enemy_type: EnemyGroup.EnemyType) -> PackedScene:
 
 
 func _spawn_enemy(enemy_scene: PackedScene) -> void:
-	var spawn_point: Node3D = spawn_points.pick_random()
 	var instance := enemy_scene.instantiate()
 	var enemy := instance as Node3D
 
+	# position is set before add_child, otherwise the enemy is at (0, 0, 0) for a frame and hits the generator
+	var spawn_point: Node3D = spawn_points.pick_random()
+	enemy.position = spawn_point.global_position
+	_last_spawn_point_name = spawn_point.name
 	get_tree().current_scene.add_child(enemy)
-	enemy.global_position = spawn_point.global_position
 
 	_active_enemies += 1
 	_wave_spawned_enemies += 1
-	_last_spawn_point_name = spawn_point.name
 	enemy.tree_exited.connect(_on_enemy_removed, CONNECT_ONE_SHOT)
 	enemy_spawned.emit(enemy)
 
@@ -159,7 +161,9 @@ func _on_enemy_removed() -> void:
 
 
 func _advance_or_finish() -> void:
-	if current_wave_index + 1 < waves.size():
+	if current_wave_index + 1 < waves.size() and not auto_next_wave:
+		_state = _State.IDLE
+	elif current_wave_index + 1 < waves.size():
 		_wave_delay_timer = maxf(delay_between_waves, 0.0)
 		_state = _State.WAITING_NEXT_WAVE
 	else:

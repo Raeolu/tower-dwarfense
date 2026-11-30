@@ -4,6 +4,7 @@ extends CharacterBody3D
 @onready var nav_agent = $NavigationAgent3D
 
 var SPEED = 6.0
+@export var attack := 5
 
 
 func take_damage(num):
