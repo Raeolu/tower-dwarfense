@@ -3,6 +3,8 @@ extends Control
 
 @onready var button_container: Control = %ButtonContainer
 
+@onready var build_manager = $"../../BuildManager"
+
 @export var radius = 150
 @export var animationSpeed = 0.25
 
@@ -90,6 +92,10 @@ func _select_option(buttonName: String) -> void:
 	_hide_menu()
 	print("Button Pressed: " + buttonName)
 	
+	if buttonName == "Button3":
+		build_manager.select_turret("cannon") 
+	elif buttonName == "Button4":
+		build_manager.select_turret("artillery") 
 func _update_selection() -> void:
 	var mouse_position = get_global_mouse_position()
 	var direction = mouse_position - centerPosition

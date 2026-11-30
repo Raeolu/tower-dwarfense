@@ -3,9 +3,19 @@ extends StaticBody3D
 var current_target = null
 var can_shoot = true
 var projectile = preload("res://Scenes/Projectiles/cannonball.tscn")
+var artillery_projectile = preload("res://Scenes/Projectiles/artillery_cannonball.tscn")
 
-@onready var turret_base = $basic_turret/Base
-@onready var turret_superstructure = $basic_turret/Superstructure
+enum projectile_enum {
+	CANNONBALL,
+	ARTILLERY_PROJECTILE
+}
+
+@export var shot_cooldown = 1.0
+
+@export var projectile_type: projectile_enum = projectile_enum.CANNONBALL
+
+@export var turret_base = MeshInstance3D
+@export var turret_superstructure = MeshInstance3D
 
 @export var range: Area3D
 @export var rotation_speed = 3.0
@@ -24,7 +34,17 @@ func _physics_process(delta: float) -> void:
 		get_new_target()
 
 func instantiate_projectile():
-	var instancedProjectile = projectile.instantiate()
+	
+	var projectile_scene: PackedScene
+	
+	match projectile_type:
+		projectile_enum.CANNONBALL:
+			projectile_scene = projectile
+		
+		projectile_enum.ARTILLERY_PROJECTILE:
+			projectile_scene = artillery_projectile
+	
+	var instancedProjectile = projectile_scene.instantiate()
 	instancedProjectile.position = projectile_spawn_position.global_position
 	get_tree().current_scene.add_child(instancedProjectile)
 	var current_rotation = turret_superstructure.global_transform.basis.z.normalized()
@@ -32,7 +52,7 @@ func instantiate_projectile():
 
 func start_cooldown():
 	can_shoot = false
-	await get_tree().create_timer(0.5).timeout
+	await get_tree().create_timer(shot_cooldown).timeout
 	can_shoot = true
 
 func check_if_target_is_still_in_range():

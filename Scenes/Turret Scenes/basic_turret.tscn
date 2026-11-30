@@ -10,9 +10,11 @@ size = Vector3(1, 1.1516418, 1)
 height = 0.99560547
 radius = 10.0
 
-[node name="Basic Turret" type="StaticBody3D" unique_id=1079086524 node_paths=PackedStringArray("range", "projectile_spawn_position")]
+[node name="Basic Turret" type="StaticBody3D" unique_id=1079086524 node_paths=PackedStringArray("turret_base", "turret_superstructure", "range", "projectile_spawn_position")]
 collision_layer = 9
 script = ExtResource("1_d2jwy")
+turret_base = NodePath("basic_turret/Base")
+turret_superstructure = NodePath("basic_turret/Superstructure")
 range = NodePath("Range")
 projectile_spawn_position = NodePath("basic_turret/Superstructure/ProjectileSpawnPosition")
 
