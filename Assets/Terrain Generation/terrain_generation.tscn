@@ -105,6 +105,7 @@ cell_size = 1.0
 noise = SubResource("FastNoiseLite_po2ia")
 world_seed = 976656147
 spawn_radius = 5.0
+ore_scene = ExtResource("2_wywc6")
 
 [node name="Path3D" type="Path3D" parent="TerrainGenerator" unique_id=231850731]
 curve = SubResource("Curve3D_po2ia")
