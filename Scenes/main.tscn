@@ -1,0 +1,48 @@
+[gd_scene format=3 uid="uid://bunqtnr36i0h0"]
+
+[ext_resource type="PackedScene" uid="uid://us3ygdruudql" path="res://Assets/Terrain Generation/terrain_generation.tscn" id="1_jjvhh"]
+[ext_resource type="PackedScene" uid="uid://diqon6s12avlx" path="res://Scenes/Testing/wave_spawner.tscn" id="2_kry3j"]
+[ext_resource type="Script" uid="uid://bxpns882d250k" path="res://Scripts/EnemyScripts/wave_data.gd" id="3_21xkr"]
+[ext_resource type="Script" uid="uid://b644aklnk1vhu" path="res://Scripts/EnemyScripts/enemy_group.gd" id="4_6bp64"]
+[ext_resource type="PackedScene" uid="uid://ctjlwoyguekd4" path="res://Scenes/UI Scenes/wave_ui.tscn" id="5_kry3j"]
+
+[sub_resource type="Resource" id="Resource_344ge"]
+resource_local_to_scene = true
+resource_name = "20x Simple"
+script = ExtResource("4_6bp64")
+count = 20
+
+[sub_resource type="Resource" id="Resource_ynf5e"]
+resource_local_to_scene = true
+resource_name = "10x Fast"
+script = ExtResource("4_6bp64")
+enemy_type = 1
+count = 10
+
+[sub_resource type="Resource" id="Resource_hptm8"]
+resource_local_to_scene = true
+script = ExtResource("3_21xkr")
+enemy_groups = Array[ExtResource("4_6bp64")]([SubResource("Resource_344ge"), SubResource("Resource_ynf5e")])
+
+[sub_resource type="Resource" id="Resource_21xkr"]
+script = ExtResource("4_6bp64")
+count = 50
+metadata/_custom_type_script = "uid://b644aklnk1vhu"
+
+[sub_resource type="Resource" id="Resource_kry3j"]
+resource_local_to_scene = true
+script = ExtResource("3_21xkr")
+enemy_groups = Array[ExtResource("4_6bp64")]([SubResource("Resource_21xkr")])
+metadata/_custom_type_script = "uid://bxpns882d250k"
+
+[node name="Main" type="Node3D" unique_id=1828723585]
+
+[node name="TerrainGeneration" parent="." unique_id=617538926 instance=ExtResource("1_jjvhh")]
+
+[node name="WaveSpawner" parent="." unique_id=1023487103 node_paths=PackedStringArray("paths") instance=ExtResource("2_kry3j")]
+paths = [NodePath("../TerrainGeneration/TerrainGenerator/Path3D"), NodePath("../TerrainGeneration/TerrainGenerator/Path3D2"), NodePath("../TerrainGeneration/TerrainGenerator/Path3D3")]
+waves = Array[ExtResource("3_21xkr")]([SubResource("Resource_hptm8"), SubResource("Resource_kry3j")])
+
+[node name="WaveUI" parent="." unique_id=164196536 instance=ExtResource("5_kry3j")]
+
+[editable path="TerrainGeneration"]
