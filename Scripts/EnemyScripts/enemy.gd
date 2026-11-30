@@ -1,32 +1,57 @@
+class_name Enemy
 extends CharacterBody3D
 
+signal reached_end
 
-@onready var nav_agent = $NavigationAgent3D
-
-var SPEED = 3.0
+@export var speed: float = 3.0
+@export var path: Path3D
+@export var face_path_direction: bool = true
 @export var attack := 10
 
+var _progress: float = 0.0
 
-func take_damage(num):
-	queue_free()
+
+func _ready() -> void:
+	if path != null:
+		set_path(path)
+
+
+func set_path(new_path: Path3D) -> void:
+	path = new_path
+	_progress = 0.0
+	if _has_valid_curve():
+		global_position = path.to_global(path.curve.sample_baked(0.0))
+
+
+func take_damage(_num) -> void:
+	# queue_free()
+	pass
+
 
 func _physics_process(delta: float) -> void:
-	var current_location = global_transform.origin
-	var next_location = nav_agent.get_next_path_position()
-	var new_velocity = (next_location-current_location).normalized() * SPEED
-	
-	nav_agent.set_velocity(new_velocity)
-	
+	if not _has_valid_curve():
+		return
+
+	var curve := path.curve
+	var path_length := curve.get_baked_length()
+	if path_length <= 0.0:
+		return
+
+	_progress += speed * delta
+	if _progress >= path_length:
+		global_position = path.to_global(curve.sample_baked(path_length))
+		reached_end.emit()
+		return
+
+	var next_position := path.to_global(curve.sample_baked(_progress))
+	var move_direction := next_position - global_position
+	global_position = next_position
+
+	if face_path_direction and move_direction.length_squared() > 0.0001:
+		var flat_dir := Vector3(move_direction.x, 0.0, move_direction.z)
+		if flat_dir.length_squared() > 0.0001:
+			look_at(global_position + flat_dir, Vector3.UP)
 
 
-
-
-
-
-func update_target_location(target_location):
-	nav_agent.target_position = target_location
-
-
-func _on_navigation_agent_3d_velocity_computed(safe_velocity: Vector3) -> void:
-	velocity = velocity.move_toward(safe_velocity, .25)
-	move_and_slide()
+func _has_valid_curve() -> bool:
+	return path != null and is_instance_valid(path) and path.curve != null and path.curve.point_count > 0
