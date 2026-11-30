@@ -138,6 +138,7 @@ shadow_enabled = true
 [node name="WaveSpawner" parent="." unique_id=2034558414 node_paths=PackedStringArray("paths") instance=ExtResource("4_spawner")]
 paths = [NodePath("../TerrainGenerator/Path3D"), NodePath("../TerrainGenerator/Path3D2"), NodePath("../TerrainGenerator/Path3D3")]
 waves = Array[ExtResource("7_wavedata")]([SubResource("Resource_15ag8"), SubResource("Resource_liire"), SubResource("Resource_yp2lj")])
+auto_start = false
 
 [node name="SpawnPoint1" type="Marker3D" parent="." unique_id=1331525821]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -70.54771, 1.0000019, -64.52054)
