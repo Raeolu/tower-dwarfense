@@ -73,6 +73,10 @@ func place_turret():
 	get_tree().current_scene.add_child(turret)
 
 func can_place():
+	var terrain = get_tree().get_first_node_in_group("terrain")
+	if terrain and terrain.get_cell_type(get_mouse_ground_position()) in ["path", "spawn"]:
+		return false
+
 	if build_raycast.is_colliding():
 		var colliding_surface = build_raycast.get_collider()
 		if colliding_surface.get_collision_layer_value(5):

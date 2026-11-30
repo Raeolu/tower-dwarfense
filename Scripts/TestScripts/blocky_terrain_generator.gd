@@ -61,6 +61,7 @@ var ore_container: Node3D
 
 
 func _ready() -> void:
+	add_to_group("terrain")
 	for child in get_children():
 		if child is Path3D:
 			child.curve_changed.connect(func(): paths_changed = true)
@@ -94,9 +95,13 @@ func generate() -> void:
 
 func bake_map() -> void:
 	new_map()
+	if heights.is_empty():
+		push_error("The map came out empty, so it was not saved. Restart Godot and bake again.")
+		return
 	var data := BakedTerrain.new()
 	data.mesh = mesh_instance.mesh
 	data.collision = collision_shape
+	data.cell_types = cell_types
 	for ore in ore_container.get_children():
 		data.ore_positions.append(ore.position)
 
@@ -108,6 +113,7 @@ func bake_map() -> void:
 func load_baked() -> void:
 	show_mesh(baked.mesh, baked.collision)
 	spawn_ores(baked.ore_positions)
+	cell_types = baked.cell_types
 
 
 func pick_heights() -> void:
@@ -322,3 +328,8 @@ func cell_center(cell: Vector2i) -> Vector3:
 func cell_at(pos: Vector3) -> Vector2i:
 	var map_half := cells_per_side * cell_size / 2
 	return Vector2i(floori((pos.x + map_half) / cell_size), floori((pos.z + map_half) / cell_size))
+
+
+# the type of the cell at a position, for example "path" or "ground"
+func get_cell_type(pos: Vector3) -> String:
+	return cell_types.get(cell_at(pos), "")

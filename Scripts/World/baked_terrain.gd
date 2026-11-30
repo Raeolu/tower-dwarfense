@@ -5,3 +5,4 @@ extends Resource
 @export var mesh: ArrayMesh
 @export var collision: Shape3D
 @export var ore_positions := PackedVector3Array()
+@export var cell_types := {}
