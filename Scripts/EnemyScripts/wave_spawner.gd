@@ -15,12 +15,11 @@ enum _State {
 	FINISHED,
 }
 
-@export var spawn_points: Array[Node3D] = []
+@export var paths: Array[Path3D] = []
 @export var waves: Array[WaveData] = []
 @export var auto_start: bool = true
 @export_range(0.0, 60.0, 0.5, "or_greater", "suffix:s") var delay_between_waves: float = 5.0
 @export var wait_for_wave_clear: bool = false
-@export var auto_next_wave: bool = true
 
 @export var simple_enemy_scene: PackedScene = preload("res://Scenes/Testing/enemy.tscn")
 @export var fast_enemy_scene: PackedScene = preload("res://Scenes/Testing/enemy_fast_example.tscn")
@@ -35,7 +34,7 @@ var _wave_delay_timer: float = 0.0
 var _active_enemies: int = 0
 var _wave_total_enemies: int = 0
 var _wave_spawned_enemies: int = 0
-var _last_spawn_point_name: String = "-"
+var _last_path_name: String = "-"
 var _paused: bool = false
 
 
@@ -110,7 +109,7 @@ func start_wave(wave_index: int) -> void:
 	_spawn_timer = 0.0
 	_wave_total_enemies = _spawn_queue.size()
 	_wave_spawned_enemies = 0
-	_last_spawn_point_name = "-"
+	_last_path_name = "-"
 	_state = _State.SPAWNING
 	wave_started.emit(current_wave_index)
 
@@ -127,18 +126,42 @@ func _get_scene_for_type(enemy_type: EnemyGroup.EnemyType) -> PackedScene:
 	return null
 
 
+func _get_valid_paths() -> Array[Path3D]:
+	var valid_paths: Array[Path3D] = []
+	for path in paths:
+		if path != null and is_instance_valid(path) and path.curve != null and path.curve.point_count > 0:
+			valid_paths.append(path)
+	return valid_paths
+
+
 func _spawn_enemy(enemy_scene: PackedScene) -> void:
+	var valid_paths := _get_valid_paths()
+	if valid_paths.is_empty():
+		push_warning("WaveSpawner: No valid Path3D with curve points assigned in 'paths'.")
+		return
+
+	var selected_path: Path3D = valid_paths.pick_random()
 	var instance := enemy_scene.instantiate()
 	var enemy := instance as Node3D
+	if enemy == null:
+		push_warning("WaveSpawner: Spawned enemy scene root is not a Node3D.")
+		instance.queue_free()
+		return
 
-	# position is set before add_child, otherwise the enemy is at (0, 0, 0) for a frame and hits the generator
-	var spawn_point: Node3D = spawn_points.pick_random()
-	enemy.position = spawn_point.global_position
-	_last_spawn_point_name = spawn_point.name
-	get_tree().current_scene.add_child(enemy)
+	var spawn_global_pos := selected_path.to_global(selected_path.curve.sample_baked(0.0))
+	var parent := get_tree().current_scene
+	if parent is Node3D:
+		enemy.position = parent.to_local(spawn_global_pos)
+	else:
+		enemy.position = spawn_global_pos
+
+	parent.add_child(enemy)
+	if enemy.has_method("set_path"):
+		enemy.set_path(selected_path)
 
 	_active_enemies += 1
 	_wave_spawned_enemies += 1
+	_last_path_name = selected_path.name
 	enemy.tree_exited.connect(_on_enemy_removed, CONNECT_ONE_SHOT)
 	enemy_spawned.emit(enemy)
 
@@ -161,9 +184,7 @@ func _on_enemy_removed() -> void:
 
 
 func _advance_or_finish() -> void:
-	if current_wave_index + 1 < waves.size() and not auto_next_wave:
-		_state = _State.IDLE
-	elif current_wave_index + 1 < waves.size():
+	if current_wave_index + 1 < waves.size():
 		_wave_delay_timer = maxf(delay_between_waves, 0.0)
 		_state = _State.WAITING_NEXT_WAVE
 	else:
@@ -193,11 +214,6 @@ func get_debug_info() -> Dictionary:
 	var current_spawn_rate := 0.0
 	if current_wave_index >= 0 and current_wave_index < waves.size() and waves[current_wave_index] != null:
 		current_spawn_rate = waves[current_wave_index].spawn_rate
-
-	var valid_spawn_count := 0
-	for sp in spawn_points:
-		if sp != null and is_instance_valid(sp):
-			valid_spawn_count += 1
 
 	return {
 		"state": get_state_name(),

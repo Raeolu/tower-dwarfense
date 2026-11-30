@@ -4,7 +4,7 @@
 [ext_resource type="PackedScene" uid="uid://dp71a0m6irrn7" path="res://Scenes/PlayerScenes/player.tscn" id="2_po2ia"]
 [ext_resource type="PackedScene" uid="uid://c7acycxtn1ut6" path="res://Scenes/Resource Objects/ore.tscn" id="2_wywc6"]
 [ext_resource type="Script" uid="uid://kwk0to38nr45" path="res://Scripts/World/day_night_cycle.gd" id="3_daynight"]
-[ext_resource type="PackedScene" path="res://Scenes/Testing/wave_spawner.tscn" id="4_spawner"]
+[ext_resource type="PackedScene" uid="uid://diqon6s12avlx" path="res://Scenes/Testing/wave_spawner.tscn" id="4_spawner"]
 [ext_resource type="PackedScene" uid="uid://ctjlwoyguekd4" path="res://Scenes/UI Scenes/wave_ui.tscn" id="5_waveui"]
 [ext_resource type="PackedScene" path="res://Scenes/UI Scenes/day_night_ui.tscn" id="6_daynightui"]
 [ext_resource type="Script" uid="uid://bxpns882d250k" path="res://Scripts/EnemyScripts/wave_data.gd" id="7_wavedata"]
@@ -135,10 +135,9 @@ light_color = Color(0.6, 0.7, 1, 1)
 light_energy = 1.489
 shadow_enabled = true
 
-[node name="WaveSpawner" parent="." unique_id=2034558414 instance=ExtResource("4_spawner")]
+[node name="WaveSpawner" parent="." unique_id=2034558414 node_paths=PackedStringArray("paths") instance=ExtResource("4_spawner")]
+paths = [NodePath("../TerrainGenerator/Path3D"), NodePath("../TerrainGenerator/Path3D2"), NodePath("../TerrainGenerator/Path3D3")]
 waves = Array[ExtResource("7_wavedata")]([SubResource("Resource_15ag8"), SubResource("Resource_liire"), SubResource("Resource_yp2lj")])
-auto_start = false
-auto_next_wave = false
 
 [node name="SpawnPoint1" type="Marker3D" parent="." unique_id=1331525821]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -70.54771, 1.0000019, -64.52054)
