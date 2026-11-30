@@ -5,15 +5,27 @@
 [sub_resource type="BoxShape3D" id="BoxShape3D_brhye"]
 size = Vector3(2, 2, 2)
 
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_mnwos"]
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_p2yev"]
 albedo_color = Color(0.3553136, 0.35531354, 0.35531357, 1)
 
 [sub_resource type="BoxMesh" id="BoxMesh_brhye"]
-material = SubResource("StandardMaterial3D_mnwos")
+material = SubResource("StandardMaterial3D_p2yev")
 size = Vector3(2, 2, 2)
 
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_mnwos"]
+albedo_color = Color(0.8013596, 0.72079194, 0.25923786, 1)
+metallic = 1.0
+roughness = 0.75
+emission_enabled = true
+emission = Color(0.9411765, 0.85490197, 0, 1)
+emission_energy_multiplier = 2.14
+
+[sub_resource type="BoxMesh" id="BoxMesh_xvo0g"]
+material = SubResource("StandardMaterial3D_mnwos")
+size = Vector3(0.7618018, 0.985, 0.79)
+
 [node name="Ore" type="StaticBody3D" unique_id=359706659 groups=["resource"]]
-transform = Transform3D(0.3, 0, 0, 0, 0.3, 0, 0, 0, 0.3, 0, 0, 0)
+transform = Transform3D(0.6, 0, 0, 0, 0.6, 0, 0, 0, 0.6, 0, 0, 0)
 script = ExtResource("1_p2yev")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1048024563]
@@ -21,6 +33,18 @@ shape = SubResource("BoxShape3D_brhye")
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1998810708]
 mesh = SubResource("BoxMesh_brhye")
+
+[node name="Goldore" type="MeshInstance3D" parent="." unique_id=698010357]
+transform = Transform3D(0.84890723, 0.52854127, 0, -0.52854127, 0.84890723, 0, 0, 0, 0.99999976, 0.7021654, 0.8820235, 0)
+mesh = SubResource("BoxMesh_xvo0g")
+
+[node name="Goldore2" type="MeshInstance3D" parent="." unique_id=1108455646]
+transform = Transform3D(0.70537615, -0.5340557, 0.46607715, 0.6036274, 0.79726577, 0, -0.3715874, 0.28133696, 0.88474387, -0.8583733, 0.40145922, 0.39731848)
+mesh = SubResource("BoxMesh_xvo0g")
+
+[node name="Goldore3" type="MeshInstance3D" parent="." unique_id=2027274845]
+transform = Transform3D(-0.17620446, -0.95702875, 0.23031804, 0.9115226, -0.07031241, 0.40519312, -0.37158728, 0.28133693, 0.88474387, 0.41501617, 0.4014592, -0.8732162)
+mesh = SubResource("BoxMesh_xvo0g")
 
 [node name="NavigationObstacle3D" type="NavigationObstacle3D" parent="." unique_id=568303966]
 radius = 1.92

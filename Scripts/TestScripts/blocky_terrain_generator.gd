@@ -277,7 +277,7 @@ func place_ores() -> void:
 			continue
 		if rng.randf() * 100 < ore_chance:
 			var pos := cell_center(cell)
-			pos.y = heights[cell] + 0.3
+			pos.y = heights[cell] + 0.6
 			positions.append(pos)
 
 	spawn_ores(positions)
@@ -294,6 +294,7 @@ func spawn_ores(positions: PackedVector3Array) -> void:
 	for pos in positions:
 		var ore := ore_scene.instantiate()
 		ore.position = pos
+		ore.rotation.y = randf_range(0,360)
 		ore_container.add_child(ore)
 
 

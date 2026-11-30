@@ -21,6 +21,7 @@ sky_material = SubResource("ProceduralSkyMaterial_po2ia")
 
 [sub_resource type="Environment" id="Environment_g517b"]
 background_mode = 2
+background_energy_multiplier = 3.0
 sky = SubResource("Sky_wywc6")
 ambient_light_energy = 0.3
 glow_enabled = true
@@ -107,7 +108,7 @@ world_seed = 976656147
 spawn_radius = 5.0
 color_hole = Color(0, 0.6288796, 0.69716823, 1)
 ore_scene = ExtResource("2_wywc6")
-ore_chance = 1.0
+ore_chance = 0.5
 
 [node name="Path3D" type="Path3D" parent="TerrainGenerator" unique_id=231850731]
 curve = SubResource("Curve3D_po2ia")
@@ -131,7 +132,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 4)
 [node name="Moon" type="DirectionalLight3D" parent="." unique_id=613256692]
 visible = false
 light_color = Color(0.6, 0.7, 1, 1)
-light_energy = 0.6
+light_energy = 1.489
 shadow_enabled = true
 
 [node name="WaveSpawner" parent="." unique_id=2034558414 instance=ExtResource("4_spawner")]
@@ -150,6 +151,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -20.63963, 1.0000057, 92.6971
 
 [node name="DayNightCycle" type="Node" parent="." unique_id=1325779403 node_paths=PackedStringArray("sun", "moon", "world_environment", "wave_spawner")]
 script = ExtResource("3_daynight")
+start_time = 0.0
 sun = NodePath("../DirectionalLight3D")
 moon = NodePath("../Moon")
 world_environment = NodePath("../WorldEnvironment")
