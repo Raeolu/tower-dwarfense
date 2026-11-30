@@ -1,14 +1,27 @@
 extends Node3D
 @export var camera: Camera3D
+
 @export var cannon_turret: PackedScene
 @export var turret_preview_scene: PackedScene
-@export var turret_cost: int = 3
+@export var cannon_turret_cost: int = 1
+
+@export var artillery_turret: PackedScene
+@export var artillery_turret_preview_scene: PackedScene
+@export var artillery_turret_cost: int = 3
+
+
+var current_turret: PackedScene
+var current_turret_preview: PackedScene
+var current_turret_cost: int
 
 @onready var build_raycast = $BuildRaycast
 @onready var build_area_check = $BuildAreaCheck
 
 var build_mode = false
 var ghost_turret: Node3D
+
+func _ready() -> void:
+	select_turret("cannon")
 
 func _process(delta: float) -> void:
 	if Input.is_action_just_pressed("build_mode"):
@@ -28,7 +41,7 @@ func _process(delta: float) -> void:
 
 func start_build_mode():
 	build_mode = true
-	ghost_turret = turret_preview_scene.instantiate()
+	ghost_turret = current_turret_preview.instantiate()
 	add_child(ghost_turret)
 
 func exit_build_mode():
@@ -47,15 +60,15 @@ func place_turret():
 		return
 	
 	#CHECK IF PLAYER HAS ENOUGH MONEY
-	if ResourceManager.gold < turret_cost:
+	if ResourceManager.gold < current_turret_cost:
 		print("NOT ENOUGH GOLD")
 		return
 	
 	#TAKE THE GOLD FROM THE RESOURCE MANAGER
-	ResourceManager.adjust_gold(-turret_cost)
+	ResourceManager.adjust_gold(-current_turret_cost)
 	
 	#ADD THE TURRET TO THE SCENE
-	var turret = cannon_turret.instantiate()
+	var turret = current_turret.instantiate()
 	turret.position = get_mouse_ground_position()
 	get_tree().current_scene.add_child(turret)
 
@@ -63,10 +76,32 @@ func can_place():
 	if build_raycast.is_colliding():
 		var colliding_surface = build_raycast.get_collider()
 		if colliding_surface.get_collision_layer_value(5):
-			if build_area_check.get_overlapping_bodies().is_empty():
+			if build_area_check.get_overlapping_bodies().is_empty() && ResourceManager.gold >= current_turret_cost:
 				return true
 	
 	return false
+
+func select_turret(type: String):
+	match type:
+		"cannon":
+			current_turret = cannon_turret
+			current_turret_preview = turret_preview_scene
+			current_turret_cost = cannon_turret_cost
+		"artillery":
+			current_turret = artillery_turret
+			current_turret_preview = artillery_turret_preview_scene
+			current_turret_cost = artillery_turret_cost
+	update_ghost_turret()
+
+func update_ghost_turret():
+	if !build_mode:
+		return
+	
+	if ghost_turret:
+		ghost_turret.queue_free()
+	
+	ghost_turret = current_turret_preview.instantiate()
+	add_child(ghost_turret)
 
 func update_preview_position():
 	if !ghost_turret:

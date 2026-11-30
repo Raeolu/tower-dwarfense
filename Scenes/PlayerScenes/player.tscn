@@ -16,7 +16,9 @@
 [ext_resource type="PackedScene" uid="uid://b12c4ocvv04vf" path="res://Scenes/UI Scenes/pause_menu.tscn" id="9_touca"]
 [ext_resource type="Script" uid="uid://b6qi4vbryp0ab" path="res://Scripts/PlayerScripts/build_manager.gd" id="11_ow3yf"]
 [ext_resource type="PackedScene" uid="uid://dbw507ub7wfc" path="res://Scenes/Turret Scenes/basic_turret.tscn" id="12_j1pys"]
-[ext_resource type="PackedScene" uid="uid://bvhtagmsp0sa8" path="res://Scenes/Testing/TurretPlacementTestScene.tscn" id="13_nyhdo"]
+[ext_resource type="PackedScene" uid="uid://bvhtagmsp0sa8" path="res://Scenes/Turret Scenes/Preview Scenes/TurretPlacementTestScene.tscn" id="13_nyhdo"]
+[ext_resource type="PackedScene" uid="uid://dlo33kff6y1ty" path="res://Scenes/Turret Scenes/artillery_turret.tscn" id="18_p2kor"]
+[ext_resource type="PackedScene" uid="uid://c1b1u2ytp06sd" path="res://Scenes/Turret Scenes/Preview Scenes/ArtilleryTurretPreviewScene.tscn" id="19_7vtu5"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_brhye"]
 radius = 0.40576172
@@ -98,7 +100,7 @@ offset_bottom = 23.0
 
 [node name="dwarf" parent="Visuals" unique_id=266381344 instance=ExtResource("1_vn1c7")]
 
-[node name="BoneAttachment3D" type="BoneAttachment3D" parent="Visuals/dwarf/Armature/Skeleton3D" parent_id_path=PackedInt32Array(266381344, 824720880) index="11" unique_id=804986589]
+[node name="BoneAttachment3D" type="BoneAttachment3D" parent="Visuals/dwarf/Armature/Skeleton3D" parent_id_path=PackedInt32Array(266381344, 879440863) index="11" unique_id=804986589]
 transform = Transform3D(0, 0.99999994, 0, -1, 0, -4.37114e-08, -4.37114e-08, 0, 1, 0.78377163, 1.0201006, 0.043911338)
 bone_name = "Hand.R"
 bone_idx = 3
@@ -171,7 +173,8 @@ script = ExtResource("11_ow3yf")
 camera = NodePath("../CameraPivot/SpringArm3D/Camera3D")
 cannon_turret = ExtResource("12_j1pys")
 turret_preview_scene = ExtResource("13_nyhdo")
-turret_cost = 1
+artillery_turret = ExtResource("18_p2kor")
+artillery_turret_preview_scene = ExtResource("19_7vtu5")
 
 [node name="BuildRaycast" type="RayCast3D" parent="BuildManager" unique_id=1589583072]
 collision_mask = 17

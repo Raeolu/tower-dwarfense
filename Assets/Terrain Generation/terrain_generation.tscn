@@ -2,7 +2,6 @@
 
 [ext_resource type="Script" uid="uid://cmbfeanr3lprw" path="res://Scripts/TestScripts/blocky_terrain_generator.gd" id="1_i7ujp"]
 [ext_resource type="PackedScene" uid="uid://dp71a0m6irrn7" path="res://Scenes/PlayerScenes/player.tscn" id="2_po2ia"]
-[ext_resource type="PackedScene" uid="uid://c7acycxtn1ut6" path="res://Scenes/Resource Objects/ore.tscn" id="2_wywc6"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_po2ia"]
 sky_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
@@ -43,8 +42,6 @@ cells_per_side = 200
 cell_size = 1.0
 noise = SubResource("FastNoiseLite_po2ia")
 spawn_radius = 5.0
-ore_scene = ExtResource("2_wywc6")
-ore_chance = 1.0
 
 [node name="Path3D" type="Path3D" parent="TerrainGenerator" unique_id=231850731]
 curve = SubResource("Curve3D_po2ia")
