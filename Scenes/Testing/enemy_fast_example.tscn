@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://bpocfljc8ui8t"]
 
 [ext_resource type="Script" uid="uid://1tgk44uhi5qw" path="res://Scripts/EnemyScripts/enemy_fast_example.gd" id="1_oi2ed"]
-[ext_resource type="PackedScene" uid="uid://dw2f1opj5whlu" path="res://Assets/Character Models/goblin.glb" id="2_rsmy6"]
+[ext_resource type="PackedScene" uid="uid://drjpf06bewxx0" path="res://Assets/Character Models/goblin_assassin.glb" id="2_rsmy6"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_7k104"]
 albedo_color = Color(0.7340286, 0, 0.16220373, 1)
@@ -14,7 +14,7 @@ height = 1.3708496
 
 [node name="enemy" type="CharacterBody3D" unique_id=1431962782 node_paths=PackedStringArray("anim_player") groups=["enemy"]]
 script = ExtResource("1_oi2ed")
-anim_player = NodePath("goblin/AnimationPlayer")
+anim_player = NodePath("goblin_assassin/AnimationPlayer")
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=36753320]
 visible = false
@@ -25,12 +25,12 @@ path_height_offset = 0.1
 avoidance_enabled = true
 radius = 1.0
 
-[node name="goblin" parent="." unique_id=443807737 instance=ExtResource("2_rsmy6")]
-
 [node name="CollisionShape3D2" type="CollisionShape3D" parent="." unique_id=1268501712]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.68518066, 0)
 shape = SubResource("CapsuleShape3D_f6ldf")
 
+[node name="goblin_assassin" parent="." unique_id=1269156221 instance=ExtResource("2_rsmy6")]
+
 [connection signal="velocity_computed" from="NavigationAgent3D" to="." method="_on_navigation_agent_3d_velocity_computed"]
 
-[editable path="goblin"]
+[editable path="goblin_assassin"]
