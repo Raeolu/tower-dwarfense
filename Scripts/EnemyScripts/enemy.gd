@@ -4,6 +4,7 @@ extends CharacterBody3D
 signal reached_end
 
 @export var speed: float = 3.0
+@export var health: int = 20
 @export var path: Path3D
 @export var face_path_direction: bool = true
 @export var attack := 10

@@ -2,7 +2,7 @@ extends Node
 
 var resource_dropped = preload("res://Scenes/Resources/Pickup.tscn")
 
-var health = 15.0
+var health = 10.0
 
 
 func take_damage(num):
