@@ -8,12 +8,18 @@ signal reached_end
 @export var face_path_direction: bool = true
 @export var attack := 10
 
+@export var anim_player: AnimationPlayer
+
 var _progress: float = 0.0
 
 
 func _ready() -> void:
 	if path != null:
 		set_path(path)
+	if anim_player == null:
+		pass
+	else: 
+		anim_player.play("WALK")
 
 
 func set_path(new_path: Path3D) -> void:

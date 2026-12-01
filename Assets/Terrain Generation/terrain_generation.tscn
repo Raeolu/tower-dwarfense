@@ -4,7 +4,7 @@
 [ext_resource type="PackedScene" uid="uid://dp71a0m6irrn7" path="res://Scenes/PlayerScenes/player.tscn" id="2_po2ia"]
 [ext_resource type="PackedScene" uid="uid://c7acycxtn1ut6" path="res://Scenes/Resource Objects/ore.tscn" id="2_wywc6"]
 [ext_resource type="Script" uid="uid://kwk0to38nr45" path="res://Scripts/World/day_night_cycle.gd" id="3_daynight"]
-[ext_resource type="PackedScene" uid="uid://diqon6s12avlx" path="res://Scenes/Testing/wave_spawner.tscn" id="4_spawner"]
+[ext_resource type="PackedScene" path="res://Scenes/Testing/wave_spawner.tscn" id="4_spawner"]
 [ext_resource type="PackedScene" uid="uid://ctjlwoyguekd4" path="res://Scenes/UI Scenes/wave_ui.tscn" id="5_waveui"]
 [ext_resource type="PackedScene" path="res://Scenes/UI Scenes/day_night_ui.tscn" id="6_daynightui"]
 [ext_resource type="Script" uid="uid://bxpns882d250k" path="res://Scripts/EnemyScripts/wave_data.gd" id="7_wavedata"]
@@ -12,6 +12,7 @@
 [ext_resource type="Resource" path="res://Assets/Terrain Generation/baked_map.res" id="9_baked"]
 [ext_resource type="PackedScene" path="res://Scenes/World/power_generator.tscn" id="10_generator"]
 [ext_resource type="PackedScene" uid="uid://cphk8kd86j5s6" path="res://Scenes/UI Scenes/generator_health_ui.tscn" id="11_genhpui"]
+[ext_resource type="Shader" uid="uid://cgg0dc0yexapq" path="res://Assets/Shaders/Water.tres" id="13_mvmg4"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_po2ia"]
 sky_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
@@ -91,6 +92,17 @@ script = ExtResource("7_wavedata")
 spawn_rate = 2.0
 enemy_groups = Array[ExtResource("8_enemygroup")]([SubResource("Resource_fda45"), SubResource("Resource_yp2lj")])
 
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_ns1pm"]
+render_priority = 0
+shader = ExtResource("13_mvmg4")
+shader_parameter/MeshScale2 = Vector2(50, 50)
+shader_parameter/ColorParameter = Color(0, 0.85098, 0.929412, 1)
+shader_parameter/MeshScale = Vector2(50, 50)
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_brhye"]
+material = SubResource("ShaderMaterial_ns1pm")
+size = Vector2(300, 300)
+
 [node name="TerrainGeneration" type="Node3D" unique_id=617538926]
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=836673737]
@@ -114,17 +126,16 @@ ore_scene = ExtResource("2_wywc6")
 ore_chance = 0.5
 
 [node name="Path3D" type="Path3D" parent="TerrainGenerator" unique_id=231850731]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
 curve = SubResource("Curve3D_po2ia")
 debug_custom_color = Color(1, 0.18431373, 0, 1)
 
 [node name="Path3D2" type="Path3D" parent="TerrainGenerator" unique_id=1157723089]
-transform = Transform3D(-0.50000006, 0, -0.8660254, 0, 1, 0, 0.8660254, 0, -0.50000006, 0, 1, 0)
+transform = Transform3D(-0.50000006, 0, -0.8660254, 0, 1, 0, 0.8660254, 0, -0.50000006, 0, 0, 0)
 curve = SubResource("Curve3D_po2ia")
 debug_custom_color = Color(1, 0.18431373, 0, 1)
 
 [node name="Path3D3" type="Path3D" parent="TerrainGenerator" unique_id=835625455]
-transform = Transform3D(-0.5, 0, 0.8660254, 0, 1, 0, -0.8660253, 0, -0.50000006, 0, 1, 0)
+transform = Transform3D(-0.5, 0, 0.8660254, 0, 1, 0, -0.8660253, 0, -0.50000006, 0, 0, 0)
 curve = SubResource("Curve3D_po2ia")
 debug_custom_color = Color(1, 0.18431373, 0, 1)
 
@@ -170,3 +181,7 @@ day_night = NodePath("../DayNightCycle")
 
 [node name="GeneratorHealthUI" parent="." unique_id=2130970692 node_paths=PackedStringArray("generator") instance=ExtResource("11_genhpui")]
 generator = NodePath("../PowerGenerator")
+
+[node name="Water" type="MeshInstance3D" parent="." unique_id=894818727]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.2, 0)
+mesh = SubResource("PlaneMesh_brhye")

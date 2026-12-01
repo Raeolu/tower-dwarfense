@@ -38,13 +38,18 @@ mesh = SubResource("BoxMesh_brhye")
 transform = Transform3D(0.84890723, 0.52854127, 0, -0.52854127, 0.84890723, 0, 0, 0, 0.99999976, 0.7021654, 0.8820235, 0)
 mesh = SubResource("BoxMesh_xvo0g")
 
+[node name="Goldore4" type="MeshInstance3D" parent="." unique_id=2080148697]
+transform = Transform3D(0.55949205, 0.6371177, 0.5301399, 0.3298885, 0.41559744, -0.84761524, -0.76035565, 0.6491213, 0.02234583, 0.8248979, -0.02327988, 0.82990915)
+mesh = SubResource("BoxMesh_xvo0g")
+
 [node name="Goldore2" type="MeshInstance3D" parent="." unique_id=1108455646]
-transform = Transform3D(0.70537615, -0.5340557, 0.46607715, 0.6036274, 0.79726577, 0, -0.3715874, 0.28133696, 0.88474387, -0.8583733, 0.40145922, 0.39731848)
+transform = Transform3D(0.7053761, -0.53405565, 0.46607715, 0.6036274, 0.79726577, 0, -0.37158737, 0.28133696, 0.88474387, -0.8583733, 0.30813342, 0.39731845)
 mesh = SubResource("BoxMesh_xvo0g")
 
 [node name="Goldore3" type="MeshInstance3D" parent="." unique_id=2027274845]
-transform = Transform3D(-0.17620446, -0.95702875, 0.23031804, 0.9115226, -0.07031241, 0.40519312, -0.37158728, 0.28133693, 0.88474387, 0.41501617, 0.4014592, -0.8732162)
+transform = Transform3D(-0.17620446, -0.9570287, 0.23031804, 0.9115226, -0.07031241, 0.40519312, -0.37158728, 0.28133693, 0.88474387, 0.34605923, -0.19064675, -0.8732162)
 mesh = SubResource("BoxMesh_xvo0g")
 
 [node name="NavigationObstacle3D" type="NavigationObstacle3D" parent="." unique_id=568303966]
+visible = false
 radius = 1.92
