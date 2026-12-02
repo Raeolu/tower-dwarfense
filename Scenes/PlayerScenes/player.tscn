@@ -108,6 +108,7 @@ bone_name = "Hand.R"
 bone_idx = 3
 
 [node name="PickaxeHitbox" type="Area3D" parent="Visuals/dwarf/Armature/Skeleton3D/BoneAttachment3D" unique_id=897498984]
+monitoring = false
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Visuals/dwarf/Armature/Skeleton3D/BoneAttachment3D/PickaxeHitbox" unique_id=1313094647]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.7153282)

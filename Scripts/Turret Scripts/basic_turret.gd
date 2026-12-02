@@ -11,6 +11,7 @@ enum projectile_enum {
 }
 
 @export var shot_cooldown = 1.0
+@export var attack_damage: int = 10
 
 @export var projectile_type: projectile_enum = projectile_enum.CANNONBALL
 
@@ -47,14 +48,14 @@ func set_range_indicator_visible(is_visible: bool) -> void:
 
 
 func _physics_process(delta: float) -> void:
-	if current_target != null:
+	if is_instance_valid(current_target):
 		rotate_towards_target(delta)
 		check_if_target_is_still_in_range()
-		if can_shoot:
+		if can_shoot and is_instance_valid(current_target):
 			instantiate_projectile()
 			start_cooldown()
-	
 	else:
+		current_target = null
 		get_new_target()
 
 func instantiate_projectile():
@@ -69,6 +70,7 @@ func instantiate_projectile():
 			projectile_scene = artillery_projectile
 	
 	var instancedProjectile = projectile_scene.instantiate()
+	instancedProjectile.damage = attack_damage
 	instancedProjectile.position = projectile_spawn_position.global_position
 	get_tree().current_scene.add_child(instancedProjectile)
 	var current_rotation = turret_superstructure.global_transform.basis.z.normalized()

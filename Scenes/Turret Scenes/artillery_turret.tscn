@@ -11,6 +11,7 @@ radius = 20.499
 
 [node name="ArtilleryTurret" type="StaticBody3D" unique_id=2130160680 node_paths=PackedStringArray("turret_base", "turret_superstructure", "range", "projectile_spawn_position")]
 script = ExtResource("1_705wg")
+attack_damage = 15
 projectile_type = 1
 turret_base = NodePath("artillery_turret/Base")
 turret_superstructure = NodePath("artillery_turret/Superstructure")

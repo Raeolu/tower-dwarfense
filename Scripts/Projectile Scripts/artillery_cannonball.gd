@@ -2,8 +2,9 @@ extends RigidBody3D
 
 @export var speed: float = 20.0
 @export var turn_speed: float = 6.0
-@export var damage: int = 5
+@export var damage: int = 15
 
+var _has_hit: bool = false
 var homing_enabled := false
 var target: Node3D
 
@@ -68,6 +69,9 @@ func get_nearest_enemy() -> Node3D:
 
 
 func _on_hitbox_body_entered(body: Node3D) -> void:
+	if _has_hit:
+		return
 	if body.is_in_group("enemy"):
+		_has_hit = true
 		body.take_damage(damage)
 		queue_free()

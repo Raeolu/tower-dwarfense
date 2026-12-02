@@ -2,19 +2,23 @@ class_name Enemy
 extends CharacterBody3D
 
 signal reached_end
+signal health_changed(health: int)
+signal died
 
 @export var speed: float = 3.0
-@export var health: int = 20
+@export var max_health: int = 20
 @export var path: Path3D
 @export var face_path_direction: bool = true
 @export var attack := 10
 
 @export var anim_player: AnimationPlayer
 
+var health: int = 0
 var _progress: float = 0.0
 
 
 func _ready() -> void:
+	health = max_health
 	if path != null:
 		set_path(path)
 	if anim_player == null:
@@ -30,7 +34,18 @@ func set_path(new_path: Path3D) -> void:
 		global_position = path.to_global(path.curve.sample_baked(0.0))
 
 
-func take_damage(_num) -> void:
+func take_damage(amount: int) -> void:
+	if amount <= 0 or health <= 0 or is_queued_for_deletion():
+		return
+
+	health = maxi(health - amount, 0)
+	health_changed.emit(health)
+	if health <= 0:
+		die()
+
+
+func die() -> void:
+	died.emit()
 	queue_free()
 
 

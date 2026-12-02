@@ -2,7 +2,7 @@ extends PlayerState
 
 @export var attack_move_speed_factor = 0.5
 @export var attack_duration = 1.0
-@export var attack_damage = 5
+@export var attack_damage: int = 5
 
 @onready var attack_test_mesh = $"../../Visuals/AttackTestMesh"
 @onready var pickaxe_hitbox = $"../../Visuals/dwarf/Armature/Skeleton3D/BoneAttachment3D/PickaxeHitbox"
@@ -10,9 +10,11 @@ extends PlayerState
 
 
 var is_signal_connected = false
+var _hit_bodies: Array[Node3D] = []
 
 
 func enter():
+	_hit_bodies.clear()
 	pickaxe_hitbox.monitoring = true
 	if player.anim_player != null:
 		player.anim_player.play("ATTACK", 0.1)
@@ -22,6 +24,7 @@ func enter():
 
 
 func exit():
+	_hit_bodies.clear()
 	pickaxe_hitbox.monitoring = false
 
 
@@ -38,11 +41,17 @@ func _on_animation_finished(anim_name: StringName) -> void:
 		transition.emit("Fall")
 
 func _on_attack_area_body_entered(body: Node3D) -> void: #this function is called when the animation finishes
+	if body in _hit_bodies:
+		return
 	if body.is_in_group("enemy") or body.is_in_group("resource"):
+		_hit_bodies.append(body)
 		body.take_damage(attack_damage)
 
 
 func _on_pickaxe_hitbox_body_entered(body: Node3D) -> void:
 	if $"..".current_state == $".": #Lees: als state_machine.current_state == this state.
+		if body in _hit_bodies:
+			return
 		if body.is_in_group("enemy") or body.is_in_group("resource"):
+			_hit_bodies.append(body)
 			body.take_damage(attack_damage)

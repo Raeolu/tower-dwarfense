@@ -9,10 +9,12 @@ var dash_direction = Vector3(0,0,0)
 
 #DASH ATTACK STUFF
 @onready var pickaxe_hitbox = $"../../Visuals/dwarf/Armature/Skeleton3D/BoneAttachment3D/PickaxeHitbox"
-@export var dash_attack_damage = 10.0
+@export var dash_attack_damage: int = 10
 var is_signal_connected = false
+var _hit_bodies: Array[Node3D] = []
 
 func enter():
+	_hit_bodies.clear()
 	pickaxe_hitbox.monitoring = true
 	player.coyote_timer = 0.0
 	player.wall_coyote_timer = 0.0
@@ -35,6 +37,7 @@ func enter():
 		#transition.emit("Fall")
 
 func exit():
+	_hit_bodies.clear()
 	pickaxe_hitbox.monitoring = false
 
 func physics_update(_delta: float):
@@ -59,5 +62,8 @@ func _on_animation_finished(anim_name: StringName) -> void:
 
 func _on_pickaxe_hitbox_body_entered(body: Node3D) -> void:
 	if $"..".current_state == $".": #Lees: als state_machine.current_state == this state.
+		if body in _hit_bodies:
+			return
 		if body.is_in_group("enemy") or body.is_in_group("resource"):
+			_hit_bodies.append(body)
 			body.take_damage(dash_attack_damage)
