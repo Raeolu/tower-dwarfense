@@ -21,6 +21,30 @@ enum projectile_enum {
 @export var rotation_speed = 3.0
 @export var projectile_spawn_position:Node3D
 @export var projectile_force = 18
+@export var range_indicator_color: Color = Color(0.25, 0.75, 1.0, 1.0)
+
+var range_indicator: RangeIndicator
+
+
+func _ready() -> void:
+	add_to_group("turrets")
+	_setup_range_indicator()
+
+
+func _setup_range_indicator() -> void:
+	var range_info := RangeIndicator.get_range_info_from_turret(self)
+	if range_info.radius <= 0.0:
+		return
+	range_indicator = RangeIndicator.new()
+	range_indicator.configure(range_info.radius, range_info.offset, range_indicator_color)
+	range_indicator.visible = false
+	add_child(range_indicator)
+
+
+func set_range_indicator_visible(is_visible: bool) -> void:
+	if range_indicator:
+		range_indicator.visible = is_visible
+
 
 func _physics_process(delta: float) -> void:
 	if current_target != null:

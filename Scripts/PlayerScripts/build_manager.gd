@@ -9,6 +9,9 @@ extends Node3D
 @export var artillery_turret_preview_scene: PackedScene
 @export var artillery_turret_cost: int = 3
 
+@export var valid_range_color: Color = Color(0.2, 0.95, 0.35, 1.0)
+@export var invalid_range_color: Color = Color(0.95, 0.2, 0.2, 1.0)
+
 
 var current_turret: PackedScene
 var current_turret_preview: PackedScene
@@ -19,6 +22,7 @@ var current_turret_cost: int
 
 var build_mode = false
 var ghost_turret: Node3D
+var preview_range_indicator: RangeIndicator
 
 func _ready() -> void:
 	select_turret("cannon")
@@ -41,14 +45,35 @@ func _process(delta: float) -> void:
 
 func start_build_mode():
 	build_mode = true
-	ghost_turret = current_turret_preview.instantiate()
-	add_child(ghost_turret)
+	_spawn_ghost_turret()
+	get_tree().call_group("turrets", "set_range_indicator_visible", true)
 
 func exit_build_mode():
 	build_mode = false
 	if ghost_turret:
 		ghost_turret.queue_free()
 		ghost_turret = null
+	preview_range_indicator = null
+	get_tree().call_group("turrets", "set_range_indicator_visible", false)
+
+func _exit_tree() -> void:
+	if build_mode and is_inside_tree():
+		get_tree().call_group("turrets", "set_range_indicator_visible", false)
+
+func _spawn_ghost_turret() -> void:
+	if ghost_turret:
+		ghost_turret.queue_free()
+	ghost_turret = null
+	preview_range_indicator = null
+
+	ghost_turret = current_turret_preview.instantiate()
+	add_child(ghost_turret)
+
+	var range_info := RangeIndicator.get_range_info_from_scene(current_turret)
+	if range_info.radius > 0.0:
+		preview_range_indicator = RangeIndicator.new()
+		preview_range_indicator.configure(range_info.radius, range_info.offset, valid_range_color)
+		ghost_turret.add_child(preview_range_indicator)
 
 func update_build_raycast_and_area_position():
 	build_raycast.global_position = get_mouse_ground_position() + Vector3(0, .5, 0)
@@ -71,6 +96,8 @@ func place_turret():
 	var turret = current_turret.instantiate()
 	turret.position = get_mouse_ground_position()
 	get_tree().current_scene.add_child(turret)
+	if turret.has_method("set_range_indicator_visible"):
+		turret.set_range_indicator_visible(build_mode)
 
 func can_place():
 	var terrain = get_tree().get_first_node_in_group("terrain")
@@ -101,11 +128,8 @@ func update_ghost_turret():
 	if !build_mode:
 		return
 	
-	if ghost_turret:
-		ghost_turret.queue_free()
-	
-	ghost_turret = current_turret_preview.instantiate()
-	add_child(ghost_turret)
+	_spawn_ghost_turret()
+	update_preview_position()
 
 func update_preview_position():
 	if !ghost_turret:
@@ -122,16 +146,20 @@ func update_preview_position():
 func update_preview_color():
 	var valid = can_place()
 	set_preview_material_color(Color.GREEN if valid else Color.RED)
+	if preview_range_indicator:
+		preview_range_indicator.set_indicator_color(valid_range_color if valid else invalid_range_color)
 
 func set_preview_material_color(color: Color):
 	var mesh_instances = ghost_turret.find_children("*", "MeshInstance3D")
 	
-	for Mesh in mesh_instances:
-		var mat = Mesh.material_override
+	for mesh_instance in mesh_instances:
+		if mesh_instance is RangeIndicator:
+			continue
+		var mat = mesh_instance.material_override
 		
 		if mat == null:
 			mat = StandardMaterial3D.new()
-			Mesh.material_override = mat
+			mesh_instance.material_override = mat
 		
 		mat.albedo_color = color
 		mat.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
