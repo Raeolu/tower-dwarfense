@@ -13,3 +13,4 @@ func adjust_gold(amount: int):
 
 func reset_resources():
 	gold = 0
+	gold_value_changed.emit()

@@ -37,11 +37,12 @@ func _ready() -> void:
 		anim_player.play("WALK")
 
 
-func set_path(new_path: Path3D) -> void:
+func set_path(new_path: Path3D, start_progress: float = 0.0) -> void:
 	path = new_path
 	_progress = 0.0
 	if _has_valid_curve():
-		global_position = path.to_global(path.curve.sample_baked(0.0))
+		_progress = clampf(start_progress, 0.0, path.curve.get_baked_length())
+		global_position = path.to_global(path.curve.sample_baked(_progress))
 
 
 func take_damage(amount: int) -> void:

@@ -5,7 +5,8 @@ extends Resource
 enum EnemyType {
 	SIMPLE,
 	FAST,
-	HEAVY
+	HEAVY,
+	TUTORIAL,
 }
 
 @export var enemy_type: EnemyType = EnemyType.SIMPLE

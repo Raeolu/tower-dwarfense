@@ -1,4 +1,7 @@
 extends Node3D
+
+signal turret_placed(turret: Node3D)
+
 @export var camera: Camera3D
 
 @export var cannon_turret: PackedScene
@@ -98,6 +101,7 @@ func place_turret():
 	get_tree().current_scene.add_child(turret)
 	if turret.has_method("set_range_indicator_visible"):
 		turret.set_range_indicator_visible(build_mode)
+	turret_placed.emit(turret)
 
 func can_place():
 	var terrain = get_tree().get_first_node_in_group("terrain")
