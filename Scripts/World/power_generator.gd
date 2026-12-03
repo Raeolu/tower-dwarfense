@@ -34,9 +34,17 @@ func hit_by(enemy: Node) -> void:
 	if enemy.is_queued_for_deletion():
 		return
 
-	health = maxi(health - int(enemy.attack), 0)
-	health_changed.emit(health)
+	var damage: int = int(enemy.attack)
 	enemy.queue_free()
+	take_damage(damage)
+
+
+func take_damage(amount: int) -> void:
+	if _is_destroyed or amount <= 0:
+		return
+
+	health = maxi(health - amount, 0)
+	health_changed.emit(health)
 
 	if health <= 0:
 		_is_destroyed = true

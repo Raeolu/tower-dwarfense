@@ -6,7 +6,9 @@ func _input(event: InputEvent) -> void:
 	if event.is_action_pressed("pause"):
 		var lose_screen: Node = get_tree().get_first_node_in_group("lose_screen")
 		var lose_showing: bool = lose_screen != null and lose_screen.has_method("is_showing") and bool(lose_screen.call("is_showing"))
-		if lose_showing:
+		var win_screen: Node = get_tree().get_first_node_in_group("win_screen")
+		var win_showing: bool = win_screen != null and win_screen.has_method("is_showing") and bool(win_screen.call("is_showing"))
+		if lose_showing or win_showing:
 			return
 		toggle_pause_menu()
 

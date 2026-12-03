@@ -5,6 +5,7 @@ signal wave_started(wave_index: int)
 signal wave_finished_spawning(wave_index: int)
 signal wave_cleared(wave_index: int)
 signal all_waves_completed
+signal all_waves_cleared
 signal enemy_spawned(enemy: Node3D)
 
 enum _State {
@@ -38,6 +39,7 @@ var _wave_total_enemies: int = 0
 var _wave_spawned_enemies: int = 0
 var _last_path_name: String = "-"
 var _paused: bool = false
+var _all_waves_cleared_emitted: bool = false
 
 
 func _ready() -> void:
@@ -70,6 +72,7 @@ func _process(delta: float) -> void:
 func start_spawning() -> void:
 	_paused = false
 	_active_enemies = 0
+	_all_waves_cleared_emitted = false
 	_spawn_queue.clear()
 	start_wave(0)
 
@@ -99,6 +102,7 @@ func start_wave(wave_index: int) -> void:
 	var wave := waves[wave_index]
 
 	current_wave_index = wave_index
+	_all_waves_cleared_emitted = false
 	_spawn_queue.clear()
 
 	for group in wave.enemy_groups:
@@ -225,6 +229,9 @@ func _on_enemy_removed() -> void:
 	if _state == _State.WAITING_FOR_CLEAR and _active_enemies == 0:
 		wave_cleared.emit(current_wave_index)
 		_advance_or_finish()
+	elif _state == _State.FINISHED and _active_enemies == 0 and not _all_waves_cleared_emitted:
+		_all_waves_cleared_emitted = true
+		all_waves_cleared.emit()
 
 
 func _advance_or_finish() -> void:
@@ -234,6 +241,9 @@ func _advance_or_finish() -> void:
 	else:
 		_state = _State.FINISHED
 		all_waves_completed.emit()
+		if _active_enemies == 0 and not _all_waves_cleared_emitted:
+			_all_waves_cleared_emitted = true
+			all_waves_cleared.emit()
 
 
 func get_state_name() -> String:

@@ -16,6 +16,8 @@
 [ext_resource type="PackedScene" path="res://Scenes/UI Scenes/tutorial_ui.tscn" id="14_tutui"]
 [ext_resource type="Script" uid="uid://bijolbs4e7tq3" path="res://Scripts/Tutorial/tutorial_manager.gd" id="15_tutmgr"]
 [ext_resource type="PackedScene" path="res://Scenes/UI Scenes/lose_screen.tscn" id="16_losescreen"]
+[ext_resource type="PackedScene" path="res://Scenes/UI Scenes/win_screen.tscn" id="17_winscreen"]
+[ext_resource type="Script" path="res://Scripts/TestScripts/debugging_tools.gd" id="18_debugtools"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_po2ia"]
 sky_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
@@ -236,3 +238,14 @@ tutorial_paths = [NodePath("../TerrainGenerator/Path3D"), NodePath("../TerrainGe
 
 [node name="LoseScreen" parent="." node_paths=PackedStringArray("generator") instance=ExtResource("16_losescreen")]
 generator = NodePath("../PowerGenerator")
+
+[node name="WinScreen" parent="." node_paths=PackedStringArray("wave_spawner", "generator") instance=ExtResource("17_winscreen")]
+wave_spawner = NodePath("../WaveSpawner")
+generator = NodePath("../PowerGenerator")
+
+[node name="DebuggingTools" type="Node" parent="." node_paths=PackedStringArray("power_generator", "wave_spawner", "win_screen", "debug_paths")]
+script = ExtResource("18_debugtools")
+power_generator = NodePath("../PowerGenerator")
+wave_spawner = NodePath("../WaveSpawner")
+win_screen = NodePath("../WinScreen")
+debug_paths = [NodePath("../TerrainGenerator/Path3D"), NodePath("../TerrainGenerator/Path3D2"), NodePath("../TerrainGenerator/Path3D3")]
