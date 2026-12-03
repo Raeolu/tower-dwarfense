@@ -31,6 +31,9 @@ shape = SubResource("CapsuleShape3D_f6ldf")
 
 [node name="goblin_assassin" parent="." unique_id=1269156221 instance=ExtResource("2_rsmy6")]
 
+[node name="ParticleSpawnPosition" type="Node3D" parent="." unique_id=1457526085]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.96728516, -0.08436239)
+
 [connection signal="velocity_computed" from="NavigationAgent3D" to="." method="_on_navigation_agent_3d_velocity_computed"]
 
 [editable path="goblin_assassin"]

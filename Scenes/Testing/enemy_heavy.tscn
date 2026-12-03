@@ -9,7 +9,6 @@ height = 2.8509521
 
 [node name="enemy" type="CharacterBody3D" unique_id=1431962782 node_paths=PackedStringArray("anim_player") groups=["enemy"]]
 script = ExtResource("1_gvour")
-health = 100
 anim_player = NodePath("troll/AnimationPlayer")
 
 [node name="NavigationAgent3D" type="NavigationAgent3D" parent="." unique_id=941621770]
@@ -22,6 +21,9 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.4252319, 0)
 shape = SubResource("CapsuleShape3D_f6ldf")
 
 [node name="troll" parent="." unique_id=1212477634 instance=ExtResource("2_gvour")]
+
+[node name="ParticleSpawnPosition" type="Node3D" parent="." unique_id=1385279774]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.8920405, 0)
 
 [connection signal="velocity_computed" from="NavigationAgent3D" to="." method="_on_navigation_agent_3d_velocity_computed"]
 

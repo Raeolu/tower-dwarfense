@@ -40,12 +40,12 @@ func _on_animation_finished(anim_name: StringName) -> void:
 	else:
 		transition.emit("Fall")
 
-func _on_attack_area_body_entered(body: Node3D) -> void: #this function is called when the animation finishes
-	if body in _hit_bodies:
-		return
-	if body.is_in_group("enemy") or body.is_in_group("resource"):
-		_hit_bodies.append(body)
-		body.take_damage(attack_damage)
+#func _on_attack_area_body_entered(body: Node3D) -> void: #this function is called when the animation finishes
+	#if body in _hit_bodies:
+#		return
+	#if body.is_in_group("enemy") or body.is_in_group("resource"):
+	#	_hit_bodies.append(body)
+	#	body.take_damage(attack_damage)
 
 
 func _on_pickaxe_hitbox_body_entered(body: Node3D) -> void:

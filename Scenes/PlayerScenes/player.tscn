@@ -26,8 +26,6 @@ height = 1.6240234
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_bric5"]
 
-[sub_resource type="BoxShape3D" id="BoxShape3D_brhye"]
-
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_5yleu"]
 albedo_color = Color(1, 1, 0.0627451, 1)
 
@@ -39,6 +37,10 @@ font_size = 32
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_mnwos"]
 size = Vector3(3, 3, 3)
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_p2kor"]
+height = 1.5
+radius = 1.5
 
 [node name="Player" type="CharacterBody3D" unique_id=1732928329 groups=["player"]]
 collision_layer = 3
@@ -102,7 +104,7 @@ offset_bottom = 23.0
 
 [node name="dwarf" parent="Visuals" unique_id=266381344 instance=ExtResource("1_vn1c7")]
 
-[node name="BoneAttachment3D" type="BoneAttachment3D" parent="Visuals/dwarf/Armature/Skeleton3D" parent_id_path=PackedInt32Array(266381344, 973738002) index="11" unique_id=804986589]
+[node name="BoneAttachment3D" type="BoneAttachment3D" parent="Visuals/dwarf/Armature/Skeleton3D" parent_id_path=PackedInt32Array(266381344, 149720824) index="11" unique_id=804986589]
 transform = Transform3D(0, 0.99999994, 0, -1, 0, -4.37114e-08, -4.37114e-08, 0, 1, 0.78377163, 1.0201006, 0.043911338)
 bone_name = "Hand.R"
 bone_idx = 3
@@ -115,13 +117,6 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.7153282)
 shape = SubResource("BoxShape3D_bric5")
 
 [node name="FaceDirection" type="Node3D" parent="Visuals" unique_id=1422870127]
-
-[node name="AttackArea" type="Area3D" parent="Visuals" unique_id=1284473842]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.6631393, -1.134095)
-monitoring = false
-
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Visuals/AttackArea" unique_id=1700969856]
-shape = SubResource("BoxShape3D_brhye")
 
 [node name="AttackTestMesh" type="MeshInstance3D" parent="Visuals" unique_id=675494612]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.6631393, -1.134095)
@@ -188,8 +183,14 @@ collision_mask = 8
 [node name="CollisionShape3D" type="CollisionShape3D" parent="BuildManager/BuildAreaCheck" unique_id=303240385]
 shape = SubResource("BoxShape3D_mnwos")
 
-[connection signal="body_entered" from="Visuals/dwarf/Armature/Skeleton3D/BoneAttachment3D/PickaxeHitbox" to="StateMachine/Dash" method="_on_pickaxe_hitbox_body_entered"]
+[node name="DashAttackArea" type="Area3D" parent="." unique_id=1284473842]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.663, 0)
+monitoring = false
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="DashAttackArea" unique_id=1700969856]
+shape = SubResource("CylinderShape3D_p2kor")
+
 [connection signal="body_entered" from="Visuals/dwarf/Armature/Skeleton3D/BoneAttachment3D/PickaxeHitbox" to="StateMachine/Attack" method="_on_pickaxe_hitbox_body_entered"]
-[connection signal="body_entered" from="Visuals/AttackArea" to="StateMachine/Attack" method="_on_attack_area_body_entered"]
+[connection signal="body_entered" from="DashAttackArea" to="StateMachine/Dash" method="_on_dash_attack_area_body_entered"]
 
 [editable path="Visuals/dwarf"]

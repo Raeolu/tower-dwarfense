@@ -32,6 +32,9 @@ radius = 1.0
 
 [node name="goblin" parent="." unique_id=758992220 instance=ExtResource("2_shjed")]
 
+[node name="ParticleSpawnPosition" type="Node3D" parent="." unique_id=1937762761]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.96728516, -0.049713135)
+
 [connection signal="velocity_computed" from="NavigationAgent3D" to="." method="_on_navigation_agent_3d_velocity_computed"]
 
 [editable path="goblin"]

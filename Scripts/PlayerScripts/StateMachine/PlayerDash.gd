@@ -8,14 +8,14 @@ extends PlayerState
 var dash_direction = Vector3(0,0,0)
 
 #DASH ATTACK STUFF
-@onready var pickaxe_hitbox = $"../../Visuals/dwarf/Armature/Skeleton3D/BoneAttachment3D/PickaxeHitbox"
+@onready var dash_attack_hitbox = $"../../DashAttackArea"
 @export var dash_attack_damage: int = 10
 var is_signal_connected = false
 var _hit_bodies: Array[Node3D] = []
 
 func enter():
 	_hit_bodies.clear()
-	pickaxe_hitbox.monitoring = true
+	dash_attack_hitbox.monitoring = true
 	player.coyote_timer = 0.0
 	player.wall_coyote_timer = 0.0
 	player.last_wall_normal = Vector3.ZERO
@@ -29,16 +29,10 @@ func enter():
 			player.anim_player.animation_finished.connect(_on_animation_finished)
 			is_signal_connected = true
 	
-	#sets the state back to idle after the dash duration
-	#await get_tree().create_timer(dash_duration).timeout
-	#if player.is_on_floor():
-		#transition.emit("Idle")
-	#else:
-		#transition.emit("Fall")
 
 func exit():
 	_hit_bodies.clear()
-	pickaxe_hitbox.monitoring = false
+	dash_attack_hitbox.monitoring = false
 
 func physics_update(_delta: float):
 	#player.velocity.x = player.velocity.x * (player.direction.x * dash_direction_influence_multiplier)
@@ -60,7 +54,7 @@ func _on_animation_finished(anim_name: StringName) -> void:
 	else:
 		transition.emit("Fall")
 
-func _on_pickaxe_hitbox_body_entered(body: Node3D) -> void:
+func _on_dash_attack_area_body_entered(body: Node3D) -> void:
 	if $"..".current_state == $".": #Lees: als state_machine.current_state == this state.
 		if body in _hit_bodies:
 			return
