@@ -11,7 +11,7 @@ signal dash_performed
 var dash_direction = Vector3(0,0,0)
 
 #DASH ATTACK STUFF
-@onready var dash_attack_hitbox = $"../../DashAttackArea"
+@onready var dash_attack_hitbox = $"../../Hitboxes/DashAttackArea"
 @onready var collision_shape: CollisionShape3D = $"../../CollisionShape3D"
 @export var dash_attack_damage: int = 10
 var is_signal_connected = false
@@ -56,7 +56,8 @@ func exit():
 func physics_update(_delta: float):
 	#player.velocity.x = player.velocity.x * (player.direction.x * dash_direction_influence_multiplier)
 	#player.velocity.y = player.velocity.y * (player.direction.y * dash_direction_influence_multiplier)
-	player.velocity.y = 0.0
+	if player.velocity.y < 0.0:
+		player.velocity.y = 0.0
 	_unclip_from_ground()
 
 	#rotates the player to the direction. Check the player script for more info.
@@ -113,10 +114,11 @@ func start_dash_cooldown():
 	player.can_dash = true
 
 func _on_animation_finished(anim_name: StringName) -> void:
-	if player.is_on_floor():
-		transition.emit("Idle")
-	else:
-		transition.emit("Fall")
+	if $"..".current_state == $".": #Lees: als state_machine.current_state == this state.
+		if player.is_on_floor():
+			transition.emit("Idle")
+		else:
+			transition.emit("Fall")
 
 func _on_dash_attack_area_body_entered(body: Node3D) -> void:
 	if $"..".current_state == $".": #Lees: als state_machine.current_state == this state.
@@ -125,3 +127,5 @@ func _on_dash_attack_area_body_entered(body: Node3D) -> void:
 		if body.is_in_group("enemy") or body.is_in_group("resource"):
 			_hit_bodies.append(body)
 			body.take_damage(dash_attack_damage)
+			#player.velocity.y += 5
+			transition.emit("Tumble")

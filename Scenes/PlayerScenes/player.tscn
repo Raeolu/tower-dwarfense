@@ -14,6 +14,7 @@
 [ext_resource type="Script" uid="uid://b2b4qxiyagqir" path="res://Scripts/UI Scripts/resource_counter.gd" id="9_m3tqg"]
 [ext_resource type="PackedScene" uid="uid://dnv6ysspux130" path="res://Scenes/UI Scenes/radial_menu.tscn" id="9_ow3yf"]
 [ext_resource type="PackedScene" uid="uid://b12c4ocvv04vf" path="res://Scenes/UI Scenes/pause_menu.tscn" id="9_touca"]
+[ext_resource type="Script" uid="uid://c8kn3ypnrqrsa" path="res://Scripts/PlayerScripts/StateMachine/PlayerTumble.gd" id="11_7vtu5"]
 [ext_resource type="Script" uid="uid://b6qi4vbryp0ab" path="res://Scripts/PlayerScripts/build_manager.gd" id="11_ow3yf"]
 [ext_resource type="PackedScene" uid="uid://dbw507ub7wfc" path="res://Scenes/Turret Scenes/basic_turret.tscn" id="12_j1pys"]
 [ext_resource type="PackedScene" uid="uid://bvhtagmsp0sa8" path="res://Scenes/Turret Scenes/Preview Scenes/TurretPlacementTestScene.tscn" id="13_nyhdo"]
@@ -31,6 +32,10 @@ albedo_color = Color(1, 1, 0.0627451, 1)
 
 [sub_resource type="BoxMesh" id="BoxMesh_mnwos"]
 material = SubResource("StandardMaterial3D_5yleu")
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_brhye"]
+height = 1.2
+radius = 1.3
 
 [sub_resource type="LabelSettings" id="LabelSettings_xv85a"]
 font_size = 32
@@ -95,8 +100,11 @@ player = NodePath("../..")
 script = ExtResource("9_2f148")
 player = NodePath("../..")
 
+[node name="Tumble" type="Node" parent="StateMachine" unique_id=344224325 node_paths=PackedStringArray("player")]
+script = ExtResource("11_7vtu5")
+player = NodePath("../..")
+
 [node name="StateLabel" type="Label" parent="." unique_id=281220591]
-visible = false
 offset_right = 40.0
 offset_bottom = 23.0
 
@@ -104,7 +112,7 @@ offset_bottom = 23.0
 
 [node name="dwarf" parent="Visuals" unique_id=266381344 instance=ExtResource("1_vn1c7")]
 
-[node name="BoneAttachment3D" type="BoneAttachment3D" parent="Visuals/dwarf/Armature/Skeleton3D" parent_id_path=PackedInt32Array(266381344, 149720824) index="11" unique_id=804986589]
+[node name="BoneAttachment3D" type="BoneAttachment3D" parent="Visuals/dwarf/Armature/Skeleton3D" parent_id_path=PackedInt32Array(266381344, 1055940411) index="11" unique_id=804986589]
 transform = Transform3D(0, 0.99999994, 0, -1, 0, -4.37114e-08, -4.37114e-08, 0, 1, 0.78377163, 1.0201006, 0.043911338)
 bone_name = "Hand.R"
 bone_idx = 3
@@ -122,6 +130,12 @@ shape = SubResource("BoxShape3D_bric5")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.6631393, -1.134095)
 visible = false
 mesh = SubResource("BoxMesh_mnwos")
+
+[node name="TumbleHitbox" type="Area3D" parent="Visuals" unique_id=389616289]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Visuals/TumbleHitbox" unique_id=1812672797]
+transform = Transform3D(-4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0, 1, 0, 0.6270166, 0)
+shape = SubResource("CylinderShape3D_brhye")
 
 [node name="PlayerUI" type="Control" parent="." unique_id=1287596094]
 layout_mode = 3
@@ -183,14 +197,17 @@ collision_mask = 8
 [node name="CollisionShape3D" type="CollisionShape3D" parent="BuildManager/BuildAreaCheck" unique_id=303240385]
 shape = SubResource("BoxShape3D_mnwos")
 
-[node name="DashAttackArea" type="Area3D" parent="." unique_id=1284473842]
+[node name="Hitboxes" type="Node3D" parent="." unique_id=1602940252]
+
+[node name="DashAttackArea" type="Area3D" parent="Hitboxes" unique_id=1284473842]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.663, 0)
 monitoring = false
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="DashAttackArea" unique_id=1700969856]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Hitboxes/DashAttackArea" unique_id=1700969856]
 shape = SubResource("CylinderShape3D_p2kor")
 
 [connection signal="body_entered" from="Visuals/dwarf/Armature/Skeleton3D/BoneAttachment3D/PickaxeHitbox" to="StateMachine/Attack" method="_on_pickaxe_hitbox_body_entered"]
-[connection signal="body_entered" from="DashAttackArea" to="StateMachine/Dash" method="_on_dash_attack_area_body_entered"]
+[connection signal="body_entered" from="Visuals/TumbleHitbox" to="StateMachine/Tumble" method="_on_tumble_hitbox_body_entered"]
+[connection signal="body_entered" from="Hitboxes/DashAttackArea" to="StateMachine/Dash" method="_on_dash_attack_area_body_entered"]
 
 [editable path="Visuals/dwarf"]

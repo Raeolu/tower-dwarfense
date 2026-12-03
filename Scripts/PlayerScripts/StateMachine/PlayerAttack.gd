@@ -2,11 +2,10 @@ extends PlayerState
 
 @export var attack_move_speed_factor = 0.5
 @export var attack_duration = 1.0
-@export var attack_damage: int = 5
+@export var attack_damage: int = 15
 
 @onready var attack_test_mesh = $"../../Visuals/AttackTestMesh"
 @onready var pickaxe_hitbox = $"../../Visuals/dwarf/Armature/Skeleton3D/BoneAttachment3D/PickaxeHitbox"
-@onready var hitbox = $"../../Visuals/AttackArea"
 
 
 var is_signal_connected = false
