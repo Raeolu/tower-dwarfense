@@ -1,51 +1,46 @@
-[gd_scene format=3]
+[gd_scene format=3 uid="uid://bh7s6ypvr0427"]
 
-[ext_resource type="Script" path="res://Scripts/World/power_generator.gd" id="1_gen"]
+[ext_resource type="Script" uid="uid://7yb55dn8ejnk" path="res://Scripts/World/power_generator.gd" id="1_gen"]
+[ext_resource type="PackedScene" uid="uid://dq7sphr8x6qyg" path="res://Assets/Powergen/TD_PowerGen_1.5.glb" id="2_d5nbi"]
 
-[sub_resource type="StandardMaterial3D" id="Mat_body"]
-albedo_color = Color(0.32, 0.3, 0.3, 1)
-roughness = 0.8
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_ncggm"]
+height = 0.24511719
+radius = 1.0371094
 
-[sub_resource type="BoxMesh" id="Mesh_body"]
-material = SubResource("Mat_body")
-size = Vector3(2, 2.5, 2)
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_d8nfx"]
+height = 2.0220215
+radius = 0.87
 
-[sub_resource type="StandardMaterial3D" id="Mat_core"]
-albedo_color = Color(1, 0.75, 0.2, 1)
-emission_enabled = true
-emission = Color(1, 0.65, 0.1, 1)
-emission_energy_multiplier = 2.0
-
-[sub_resource type="BoxMesh" id="Mesh_core"]
-material = SubResource("Mat_core")
-size = Vector3(1, 1, 1)
-
-[sub_resource type="BoxShape3D" id="Shape_body"]
-size = Vector3(2, 3, 2)
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_t128b"]
+height = 0.1963501
+radius = 1.2626953
 
 [sub_resource type="BoxShape3D" id="Shape_hit"]
-size = Vector3(7, 4, 7)
+size = Vector3(7, 4.6220703, 7)
 
-[node name="PowerGenerator" type="StaticBody3D"]
+[node name="PowerGenerator" type="StaticBody3D" unique_id=1464587748]
+transform = Transform3D(1.715, 0, 0, 0, 1.715, 0, 0, 0, 1.715, 0, 0, 0)
 script = ExtResource("1_gen")
 
-[node name="Body" type="MeshInstance3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.25, 0)
-mesh = SubResource("Mesh_body")
+[node name="TopCollision" type="CollisionShape3D" parent="." unique_id=1889646095]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.9047852, 0)
+shape = SubResource("CylinderShape3D_ncggm")
 
-[node name="Core" type="MeshInstance3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3, 0)
-mesh = SubResource("Mesh_core")
+[node name="GlassCollision" type="CollisionShape3D" parent="." unique_id=1556767511]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.0132374, 0)
+shape = SubResource("CylinderShape3D_d8nfx")
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, 0)
-shape = SubResource("Shape_body")
+[node name="BottomCollision" type="CollisionShape3D" parent="." unique_id=1855378454]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.112701416, 0)
+shape = SubResource("CylinderShape3D_t128b")
 
-[node name="HitArea" type="Area3D" parent="."]
+[node name="TD_PowerGen_1_5" parent="." unique_id=1172508574 instance=ExtResource("2_d5nbi")]
+
+[node name="HitArea" type="Area3D" parent="." unique_id=1607584545]
 collision_layer = 0
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="HitArea"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, 0)
+[node name="CollisionShape3D" type="CollisionShape3D" parent="HitArea" unique_id=1628475642]
+transform = Transform3D(0.75500214, 0, 0, 0, 0.75500214, 0, 0, 0, 0.75500214, 0, 1.7651687, 0)
 shape = SubResource("Shape_hit")
 
 [connection signal="area_entered" from="HitArea" to="." method="_on_hit_area_area_entered"]
