@@ -1,5 +1,7 @@
 extends PlayerState
 
+signal dash_performed
+
 @export var dash_velocity = 20.0
 @export var dash_duration = 0.2
 @export var dash_cooldown = 0.5
@@ -21,6 +23,7 @@ func enter():
 	player.last_wall_normal = Vector3.ZERO
 	dash_direction = player.direction
 	player.velocity = dash_direction * dash_velocity
+	dash_performed.emit()
 	start_dash_cooldown()
 	
 	if player.anim_player != null:

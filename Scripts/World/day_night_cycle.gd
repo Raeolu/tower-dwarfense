@@ -20,6 +20,7 @@ var is_night := false
 var day := 1
 var night := 0
 var time := 0.0 # seconds since this day or night started
+var paused: bool = false
 
 var sky: ProceduralSkyMaterial
 var day_sky_color: Color
@@ -34,6 +35,9 @@ func _ready() -> void:
 
 
 func _process(delta: float) -> void:
+	if paused:
+		return
+
 	time += delta
 
 	if time >= get_length():

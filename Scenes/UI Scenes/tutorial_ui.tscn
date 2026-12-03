@@ -1,0 +1,192 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://Scripts/UI Scripts/tutorial_ui.gd" id="1_tutorial_ui"]
+[ext_resource type="Script" path="res://Scripts/UI Scripts/tutorial_highlight_overlay.gd" id="2_highlight"]
+[ext_resource type="PackedScene" path="res://Assets/Character Models/rigged_microsoft_clippyclippit_fbx_and_blend.glb" id="3_clippy"]
+[ext_resource type="Script" path="res://Scripts/UI Scripts/clippy_speech_tail.gd" id="4_tail"]
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_clippy"]
+sky_top_color = Color(0.75, 0.82, 0.92, 1)
+sky_horizon_color = Color(0.88, 0.88, 0.9, 1)
+ground_bottom_color = Color(0.35, 0.35, 0.38, 1)
+ground_horizon_color = Color(0.65, 0.65, 0.68, 1)
+
+[sub_resource type="Sky" id="Sky_clippy"]
+sky_material = SubResource("ProceduralSkyMaterial_clippy")
+
+[sub_resource type="Environment" id="Environment_clippy"]
+background_mode = 0
+sky = SubResource("Sky_clippy")
+ambient_light_source = 2
+ambient_light_color = Color(1, 1, 1, 1)
+ambient_light_energy = 1.0
+reflected_light_source = 2
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_speech"]
+content_margin_left = 18.0
+content_margin_top = 14.0
+content_margin_right = 18.0
+content_margin_bottom = 12.0
+bg_color = Color(1, 0.96, 0.72, 0.98)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.08, 0.08, 0.08, 1)
+corner_radius_top_left = 12
+corner_radius_top_right = 12
+corner_radius_bottom_right = 12
+corner_radius_bottom_left = 12
+shadow_color = Color(0, 0, 0, 0.25)
+shadow_size = 4
+shadow_offset = Vector2(2, 3)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_controls"]
+content_margin_left = 12.0
+content_margin_top = 10.0
+content_margin_right = 12.0
+content_margin_bottom = 10.0
+bg_color = Color(0.08, 0.09, 0.12, 0.48)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(1, 1, 1, 0.16)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+
+[node name="TutorialUI" type="CanvasLayer"]
+process_mode = 3
+layer = 5
+script = ExtResource("1_tutorial_ui")
+
+[node name="HighlightOverlay" type="Control" parent="."]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("2_highlight")
+
+[node name="DialogueRoot" type="HBoxContainer" parent="."]
+visible = false
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 20.0
+offset_top = -196.0
+offset_right = 640.0
+offset_bottom = -20.0
+grow_vertical = 0
+mouse_filter = 2
+theme_override_constants/separation = 0
+
+[node name="ClippyViewportContainer" type="SubViewportContainer" parent="DialogueRoot"]
+custom_minimum_size = Vector2(168, 168)
+layout_mode = 2
+size_flags_vertical = 8
+mouse_filter = 2
+stretch = true
+
+[node name="ClippySubViewport" type="SubViewport" parent="DialogueRoot/ClippyViewportContainer"]
+own_world_3d = true
+transparent_bg = true
+handle_input_locally = false
+msaa_3d = 2
+size = Vector2i(168, 168)
+render_target_update_mode = 4
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="DialogueRoot/ClippyViewportContainer/ClippySubViewport"]
+environment = SubResource("Environment_clippy")
+
+[node name="KeyLight" type="DirectionalLight3D" parent="DialogueRoot/ClippyViewportContainer/ClippySubViewport"]
+transform = Transform3D(0.866025, -0.25, 0.433013, 0, 0.866025, 0.5, -0.5, -0.433013, 0.75, 0, 0, 0)
+light_energy = 1.4
+
+[node name="FillLight" type="DirectionalLight3D" parent="DialogueRoot/ClippyViewportContainer/ClippySubViewport"]
+transform = Transform3D(0.866025, 0.17101, -0.469846, 0, 0.939693, 0.34202, 0.5, -0.296198, 0.813798, 0, 0, 0)
+light_energy = 0.75
+
+[node name="ClippyCamera" type="Camera3D" parent="DialogueRoot/ClippyViewportContainer/ClippySubViewport"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 4)
+current = true
+fov = 35.0
+near = 0.05
+
+[node name="ClippyPivot" type="Node3D" parent="DialogueRoot/ClippyViewportContainer/ClippySubViewport"]
+
+[node name="ClippyModel" parent="DialogueRoot/ClippyViewportContainer/ClippySubViewport/ClippyPivot" instance=ExtResource("3_clippy")]
+
+[node name="SpeechTail" type="Control" parent="DialogueRoot"]
+z_index = 1
+custom_minimum_size = Vector2(22, 116)
+layout_mode = 2
+size_flags_vertical = 8
+mouse_filter = 2
+script = ExtResource("4_tail")
+
+[node name="SpeechPanel" type="PanelContainer" parent="DialogueRoot"]
+custom_minimum_size = Vector2(430, 116)
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 8
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_speech")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="DialogueRoot/SpeechPanel"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 8
+
+[node name="MessageLabel" type="Label" parent="DialogueRoot/SpeechPanel/VBoxContainer"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_colors/font_color = Color(0.06, 0.06, 0.06, 1)
+theme_override_font_sizes/font_size = 18
+text = "Message"
+autowrap_mode = 3
+
+[node name="ContinueLabel" type="Label" parent="DialogueRoot/SpeechPanel/VBoxContainer"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.32, 0.28, 0.16, 0.95)
+theme_override_font_sizes/font_size = 13
+text = "Press SPACE or ENTER to continue"
+horizontal_alignment = 2
+
+[node name="ControlsPanel" type="PanelContainer" parent="."]
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -266.0
+offset_top = -196.0
+offset_right = -16.0
+offset_bottom = -16.0
+grow_horizontal = 0
+grow_vertical = 0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_controls")
+
+[node name="ControlsVBox" type="VBoxContainer" parent="ControlsPanel"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 6
+
+[node name="ControlsHeader" type="Label" parent="ControlsPanel/ControlsVBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.9, 0.92, 0.96, 0.85)
+theme_override_font_sizes/font_size = 13
+text = "CONTROLS"
+
+[node name="ControlsList" type="VBoxContainer" parent="ControlsPanel/ControlsVBox"]
+unique_name_in_owner = true
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 3

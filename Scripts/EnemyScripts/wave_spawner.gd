@@ -23,6 +23,7 @@ enum _State {
 
 @export var simple_enemy_scene: PackedScene = preload("res://Scenes/Testing/enemy.tscn")
 @export var fast_enemy_scene: PackedScene = preload("res://Scenes/Testing/enemy_fast_example.tscn")
+@export var tutorial_enemy_scene: PackedScene = preload("res://Scenes/Testing/tutorial_enemy.tscn")
 
 var current_wave_index: int = -1
 
@@ -123,6 +124,8 @@ func _get_scene_for_type(enemy_type: EnemyGroup.EnemyType) -> PackedScene:
 			return simple_enemy_scene
 		EnemyGroup.EnemyType.FAST:
 			return fast_enemy_scene
+		EnemyGroup.EnemyType.TUTORIAL:
+			return tutorial_enemy_scene
 	return null
 
 
@@ -132,6 +135,44 @@ func _get_valid_paths() -> Array[Path3D]:
 		if path != null and is_instance_valid(path) and path.curve != null and path.curve.point_count > 0:
 			valid_paths.append(path)
 	return valid_paths
+
+
+func spawn_single_enemy(enemy_type: EnemyGroup.EnemyType, selected_path: Path3D = null, start_progress: float = 0.0) -> Enemy:
+	var enemy_scene := _get_scene_for_type(enemy_type)
+	if enemy_scene == null:
+		return null
+
+	if selected_path == null or not is_instance_valid(selected_path) or selected_path.curve == null or selected_path.curve.point_count == 0:
+		var valid_paths := _get_valid_paths()
+		if valid_paths.is_empty():
+			push_warning("WaveSpawner: No valid Path3D with curve points assigned.")
+			return null
+		selected_path = valid_paths.pick_random()
+
+	var instance := enemy_scene.instantiate()
+	var enemy_node := instance as Node3D
+	if enemy_node == null:
+		push_warning("WaveSpawner: Spawned enemy scene root is not a Node3D.")
+		instance.queue_free()
+		return null
+
+	var clamped_progress := clampf(start_progress, 0.0, selected_path.curve.get_baked_length())
+	var spawn_global_pos := selected_path.to_global(selected_path.curve.sample_baked(clamped_progress))
+	var parent := get_tree().current_scene
+	if parent is Node3D:
+		enemy_node.position = parent.to_local(spawn_global_pos)
+	else:
+		enemy_node.position = spawn_global_pos
+
+	parent.add_child(enemy_node)
+	if enemy_node.has_method("set_path"):
+		enemy_node.set_path(selected_path, clamped_progress)
+
+	_active_enemies += 1
+	_last_path_name = selected_path.name
+	enemy_node.tree_exited.connect(_on_enemy_removed, CONNECT_ONE_SHOT)
+	enemy_spawned.emit(enemy_node)
+	return enemy_node as Enemy
 
 
 func _spawn_enemy(enemy_scene: PackedScene) -> void:

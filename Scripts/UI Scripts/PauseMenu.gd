@@ -9,7 +9,10 @@ func _input(event: InputEvent) -> void:
 func toggle_pause_menu():
 	if paused:
 		hide()
-		get_tree().paused = false
+		var tutorial_manager := get_tree().get_first_node_in_group("tutorial_manager")
+		var tutorial_paused: bool = tutorial_manager != null and tutorial_manager.has_method("is_pausing_game") and bool(tutorial_manager.is_pausing_game())
+		if not tutorial_paused:
+			get_tree().paused = false
 		Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
 	else:
 		show()
