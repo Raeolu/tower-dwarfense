@@ -23,6 +23,7 @@ enum _State {
 
 @export var simple_enemy_scene: PackedScene = preload("res://Scenes/Testing/enemy.tscn")
 @export var fast_enemy_scene: PackedScene = preload("res://Scenes/Testing/enemy_fast_example.tscn")
+@export var heavy_enemy_scene: PackedScene = preload("res://Scenes/Testing/enemy_heavy.tscn")
 
 var current_wave_index: int = -1
 
@@ -123,6 +124,8 @@ func _get_scene_for_type(enemy_type: EnemyGroup.EnemyType) -> PackedScene:
 			return simple_enemy_scene
 		EnemyGroup.EnemyType.FAST:
 			return fast_enemy_scene
+		EnemyGroup.EnemyType.HEAVY:
+			return heavy_enemy_scene
 	return null
 
 
