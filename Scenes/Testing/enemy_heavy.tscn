@@ -1,0 +1,28 @@
+[gd_scene format=3 uid="uid://jo7k4sernvuf"]
+
+[ext_resource type="Script" uid="uid://byxv857vpg6q0" path="res://Scripts/EnemyScripts/enemy_heavy.gd" id="1_gvour"]
+[ext_resource type="PackedScene" uid="uid://b8eocttsi0ds8" path="res://Assets/Character Models/troll.glb" id="2_gvour"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_f6ldf"]
+radius = 0.6225586
+height = 2.8509521
+
+[node name="enemy" type="CharacterBody3D" unique_id=1431962782 node_paths=PackedStringArray("anim_player") groups=["enemy"]]
+script = ExtResource("1_gvour")
+health = 100
+anim_player = NodePath("troll/AnimationPlayer")
+
+[node name="NavigationAgent3D" type="NavigationAgent3D" parent="." unique_id=941621770]
+path_height_offset = 0.1
+avoidance_enabled = true
+radius = 1.0
+
+[node name="CollisionShape3D2" type="CollisionShape3D" parent="." unique_id=1268501712]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.4252319, 0)
+shape = SubResource("CapsuleShape3D_f6ldf")
+
+[node name="troll" parent="." unique_id=1212477634 instance=ExtResource("2_gvour")]
+
+[connection signal="velocity_computed" from="NavigationAgent3D" to="." method="_on_navigation_agent_3d_velocity_computed"]
+
+[editable path="troll"]

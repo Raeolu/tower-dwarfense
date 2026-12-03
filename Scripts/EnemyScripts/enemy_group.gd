@@ -5,6 +5,7 @@ extends Resource
 enum EnemyType {
 	SIMPLE,
 	FAST,
+	HEAVY,
 	TUTORIAL,
 }
 

@@ -47,59 +47,80 @@ _data = {
 }
 point_count = 401
 
-[sub_resource type="Resource" id="Resource_liire"]
+[sub_resource type="Resource" id="Resource_mvmg4"]
 resource_local_to_scene = true
 resource_name = "10x Simple"
 script = ExtResource("8_enemygroup")
 count = 10
 
-[sub_resource type="Resource" id="Resource_0wxv2"]
+[sub_resource type="Resource" id="Resource_lr5gp"]
+script = ExtResource("8_enemygroup")
+enemy_type = 2
+metadata/_custom_type_script = "uid://b644aklnk1vhu"
+
+[sub_resource type="Resource" id="Resource_ns1pm"]
 resource_local_to_scene = true
 resource_name = "Night 1"
 script = ExtResource("7_wavedata")
-enemy_groups = Array[ExtResource("8_enemygroup")]([SubResource("Resource_liire")])
+enemy_groups = Array[ExtResource("8_enemygroup")]([SubResource("Resource_mvmg4"), SubResource("Resource_lr5gp")])
 
-[sub_resource type="Resource" id="Resource_fda45"]
+[sub_resource type="Resource" id="Resource_liire"]
 resource_local_to_scene = true
 resource_name = "20x Simple"
 script = ExtResource("8_enemygroup")
 enemy_type = 1
 count = 20
 
-[sub_resource type="Resource" id="Resource_yp2lj"]
+[sub_resource type="Resource" id="Resource_0wxv2"]
 resource_local_to_scene = true
 resource_name = "5x Fast"
 script = ExtResource("8_enemygroup")
 enemy_type = 1
 count = 5
 
-[sub_resource type="Resource" id="Resource_80cvs"]
+[sub_resource type="Resource" id="Resource_l4ism"]
+script = ExtResource("8_enemygroup")
+metadata/_custom_type_script = "uid://b644aklnk1vhu"
+
+[sub_resource type="Resource" id="Resource_lpi3v"]
+script = ExtResource("8_enemygroup")
+enemy_type = 2
+count = 4
+metadata/_custom_type_script = "uid://b644aklnk1vhu"
+
+[sub_resource type="Resource" id="Resource_fda45"]
 resource_local_to_scene = true
 resource_name = "Night 2"
 script = ExtResource("7_wavedata")
 spawn_rate = 1.5
-enemy_groups = Array[ExtResource("8_enemygroup")]([SubResource("Resource_fda45"), SubResource("Resource_yp2lj")])
+enemy_groups = Array[ExtResource("8_enemygroup")]([SubResource("Resource_liire"), SubResource("Resource_0wxv2"), SubResource("Resource_l4ism"), SubResource("Resource_lpi3v")])
 
-[sub_resource type="Resource" id="Resource_upd6o"]
+[sub_resource type="Resource" id="Resource_yp2lj"]
 resource_local_to_scene = true
 resource_name = "30x Simple"
 script = ExtResource("8_enemygroup")
 enemy_type = 1
 count = 30
 
-[sub_resource type="Resource" id="Resource_lr5gp"]
+[sub_resource type="Resource" id="Resource_80cvs"]
 resource_local_to_scene = true
 resource_name = "15x Fast"
 script = ExtResource("8_enemygroup")
 enemy_type = 1
 count = 15
 
-[sub_resource type="Resource" id="Resource_lpi3v"]
+[sub_resource type="Resource" id="Resource_4ael2"]
+script = ExtResource("8_enemygroup")
+enemy_type = 2
+count = 10
+metadata/_custom_type_script = "uid://b644aklnk1vhu"
+
+[sub_resource type="Resource" id="Resource_upd6o"]
 resource_local_to_scene = true
 resource_name = "Night 3"
 script = ExtResource("7_wavedata")
 spawn_rate = 2.0
-enemy_groups = Array[ExtResource("8_enemygroup")]([SubResource("Resource_upd6o"), SubResource("Resource_lr5gp")])
+enemy_groups = Array[ExtResource("8_enemygroup")]([SubResource("Resource_yp2lj"), SubResource("Resource_80cvs"), SubResource("Resource_4ael2")])
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_ns1pm"]
 render_priority = 0
@@ -163,8 +184,9 @@ light_energy = 1.489
 shadow_enabled = true
 
 [node name="WaveSpawner" parent="." unique_id=2034558414 node_paths=PackedStringArray("paths") instance=ExtResource("4_spawner")]
+visible = false
 paths = [NodePath("../TerrainGenerator/Path3D"), NodePath("../TerrainGenerator/Path3D2"), NodePath("../TerrainGenerator/Path3D3")]
-waves = Array[ExtResource("7_wavedata")]([SubResource("Resource_0wxv2"), SubResource("Resource_80cvs"), SubResource("Resource_lpi3v")])
+waves = Array[ExtResource("7_wavedata")]([SubResource("Resource_ns1pm"), SubResource("Resource_fda45"), SubResource("Resource_upd6o")])
 auto_start = false
 
 [node name="SpawnPoint1" type="Marker3D" parent="." unique_id=1331525821]
