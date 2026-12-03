@@ -48,7 +48,7 @@ func enter():
 
 func exit():
 	_hit_bodies.clear()
-	dash_attack_hitbox.monitoring = false
+	dash_attack_hitbox.set_deferred("monitoring", false)
 	_unclip_from_ground()
 	_restore_collider()
 
@@ -127,5 +127,4 @@ func _on_dash_attack_area_body_entered(body: Node3D) -> void:
 		if body.is_in_group("enemy") or body.is_in_group("resource"):
 			_hit_bodies.append(body)
 			body.take_damage(dash_attack_damage)
-			#player.velocity.y += 5
 			transition.emit("Tumble")
