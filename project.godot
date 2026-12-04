@@ -11,7 +11,7 @@ config_version=5
 [application]
 
 config/name="Tower Dwarfense"
-run/main_scene="uid://us3ygdruudql"
+run/main_scene="uid://ivqh3q72h83y"
 config/features=PackedStringArray("4.7", "Forward Plus")
 config/icon="res://icon.svg"
 

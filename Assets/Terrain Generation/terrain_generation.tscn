@@ -4,20 +4,20 @@
 [ext_resource type="PackedScene" uid="uid://dp71a0m6irrn7" path="res://Scenes/PlayerScenes/player.tscn" id="2_po2ia"]
 [ext_resource type="PackedScene" uid="uid://c7acycxtn1ut6" path="res://Scenes/Resource Objects/ore.tscn" id="2_wywc6"]
 [ext_resource type="Script" uid="uid://kwk0to38nr45" path="res://Scripts/World/day_night_cycle.gd" id="3_daynight"]
-[ext_resource type="PackedScene" uid="uid://diqon6s12avlx" path="res://Scenes/Testing/wave_spawner.tscn" id="4_spawner"]
+[ext_resource type="PackedScene" path="res://Scenes/Testing/wave_spawner.tscn" id="4_spawner"]
 [ext_resource type="PackedScene" uid="uid://ctjlwoyguekd4" path="res://Scenes/UI Scenes/wave_ui.tscn" id="5_waveui"]
 [ext_resource type="PackedScene" path="res://Scenes/UI Scenes/day_night_ui.tscn" id="6_daynightui"]
 [ext_resource type="Script" uid="uid://bxpns882d250k" path="res://Scripts/EnemyScripts/wave_data.gd" id="7_wavedata"]
 [ext_resource type="Script" uid="uid://b644aklnk1vhu" path="res://Scripts/EnemyScripts/enemy_group.gd" id="8_enemygroup"]
 [ext_resource type="Resource" path="res://Assets/Terrain Generation/baked_map.res" id="9_baked"]
-[ext_resource type="PackedScene" path="res://Scenes/World/power_generator.tscn" id="10_generator"]
+[ext_resource type="PackedScene" uid="uid://bh7s6ypvr0427" path="res://Scenes/World/power_generator.tscn" id="10_generator"]
 [ext_resource type="PackedScene" uid="uid://cphk8kd86j5s6" path="res://Scenes/UI Scenes/generator_health_ui.tscn" id="11_genhpui"]
 [ext_resource type="Shader" uid="uid://cgg0dc0yexapq" path="res://Assets/Shaders/Water.tres" id="13_mvmg4"]
 [ext_resource type="PackedScene" path="res://Scenes/UI Scenes/tutorial_ui.tscn" id="14_tutui"]
 [ext_resource type="Script" uid="uid://bijolbs4e7tq3" path="res://Scripts/Tutorial/tutorial_manager.gd" id="15_tutmgr"]
-[ext_resource type="PackedScene" path="res://Scenes/UI Scenes/lose_screen.tscn" id="16_losescreen"]
+[ext_resource type="PackedScene" uid="uid://1fuymu4fssg" path="res://Scenes/UI Scenes/lose_screen.tscn" id="16_losescreen"]
 [ext_resource type="PackedScene" path="res://Scenes/UI Scenes/win_screen.tscn" id="17_winscreen"]
-[ext_resource type="Script" path="res://Scripts/TestScripts/debugging_tools.gd" id="18_debugtools"]
+[ext_resource type="Script" uid="uid://cb5u1yte1pw4w" path="res://Scripts/TestScripts/debugging_tools.gd" id="18_debugtools"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_po2ia"]
 sky_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
@@ -50,7 +50,7 @@ _data = {
 }
 point_count = 401
 
-[sub_resource type="Resource" id="Resource_liire"]
+[sub_resource type="Resource" id="Resource_yp2lj"]
 resource_local_to_scene = true
 resource_name = "10x Simple"
 script = ExtResource("8_enemygroup")
@@ -61,20 +61,20 @@ script = ExtResource("8_enemygroup")
 enemy_type = 2
 metadata/_custom_type_script = "uid://b644aklnk1vhu"
 
-[sub_resource type="Resource" id="Resource_0wxv2"]
+[sub_resource type="Resource" id="Resource_80cvs"]
 resource_local_to_scene = true
 resource_name = "Night 1"
 script = ExtResource("7_wavedata")
-enemy_groups = Array[ExtResource("8_enemygroup")]([SubResource("Resource_liire"), SubResource("Resource_lr5gp")])
+enemy_groups = Array[ExtResource("8_enemygroup")]([SubResource("Resource_yp2lj"), SubResource("Resource_lr5gp")])
 
-[sub_resource type="Resource" id="Resource_fda45"]
+[sub_resource type="Resource" id="Resource_upd6o"]
 resource_local_to_scene = true
 resource_name = "20x Simple"
 script = ExtResource("8_enemygroup")
 enemy_type = 1
 count = 20
 
-[sub_resource type="Resource" id="Resource_yp2lj"]
+[sub_resource type="Resource" id="Resource_rjdjy"]
 resource_local_to_scene = true
 resource_name = "5x Fast"
 script = ExtResource("8_enemygroup")
@@ -91,21 +91,21 @@ enemy_type = 2
 count = 4
 metadata/_custom_type_script = "uid://b644aklnk1vhu"
 
-[sub_resource type="Resource" id="Resource_80cvs"]
+[sub_resource type="Resource" id="Resource_k8w7p"]
 resource_local_to_scene = true
 resource_name = "Night 2"
 script = ExtResource("7_wavedata")
 spawn_rate = 1.5
-enemy_groups = Array[ExtResource("8_enemygroup")]([SubResource("Resource_fda45"), SubResource("Resource_yp2lj"), SubResource("Resource_l4ism"), SubResource("Resource_lpi3v")])
+enemy_groups = Array[ExtResource("8_enemygroup")]([SubResource("Resource_upd6o"), SubResource("Resource_rjdjy"), SubResource("Resource_l4ism"), SubResource("Resource_lpi3v")])
 
-[sub_resource type="Resource" id="Resource_upd6o"]
+[sub_resource type="Resource" id="Resource_m34y6"]
 resource_local_to_scene = true
 resource_name = "30x Simple"
 script = ExtResource("8_enemygroup")
 enemy_type = 1
 count = 30
 
-[sub_resource type="Resource" id="Resource_rjdjy"]
+[sub_resource type="Resource" id="Resource_7og3t"]
 resource_local_to_scene = true
 resource_name = "15x Fast"
 script = ExtResource("8_enemygroup")
@@ -118,12 +118,12 @@ enemy_type = 2
 count = 10
 metadata/_custom_type_script = "uid://b644aklnk1vhu"
 
-[sub_resource type="Resource" id="Resource_k8w7p"]
+[sub_resource type="Resource" id="Resource_nxen3"]
 resource_local_to_scene = true
 resource_name = "Night 3"
 script = ExtResource("7_wavedata")
 spawn_rate = 2.0
-enemy_groups = Array[ExtResource("8_enemygroup")]([SubResource("Resource_upd6o"), SubResource("Resource_rjdjy"), SubResource("Resource_4ael2")])
+enemy_groups = Array[ExtResource("8_enemygroup")]([SubResource("Resource_m34y6"), SubResource("Resource_7og3t"), SubResource("Resource_4ael2")])
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_ns1pm"]
 render_priority = 0
@@ -189,7 +189,7 @@ shadow_enabled = true
 [node name="WaveSpawner" parent="." unique_id=2034558414 node_paths=PackedStringArray("paths") instance=ExtResource("4_spawner")]
 visible = false
 paths = [NodePath("../TerrainGenerator/Path3D"), NodePath("../TerrainGenerator/Path3D2"), NodePath("../TerrainGenerator/Path3D3")]
-waves = Array[ExtResource("7_wavedata")]([SubResource("Resource_0wxv2"), SubResource("Resource_80cvs"), SubResource("Resource_k8w7p")])
+waves = Array[ExtResource("7_wavedata")]([SubResource("Resource_80cvs"), SubResource("Resource_k8w7p"), SubResource("Resource_nxen3")])
 auto_start = false
 
 [node name="SpawnPoint1" type="Marker3D" parent="." unique_id=1331525821]
@@ -236,16 +236,18 @@ player = NodePath("../Player")
 power_generator = NodePath("../PowerGenerator")
 tutorial_paths = [NodePath("../TerrainGenerator/Path3D"), NodePath("../TerrainGenerator/Path3D2"), NodePath("../TerrainGenerator/Path3D3")]
 
-[node name="LoseScreen" parent="." node_paths=PackedStringArray("generator") instance=ExtResource("16_losescreen")]
+[node name="LoseScreen" parent="." unique_id=137344996 node_paths=PackedStringArray("generator") instance=ExtResource("16_losescreen")]
 generator = NodePath("../PowerGenerator")
 
-[node name="WinScreen" parent="." node_paths=PackedStringArray("wave_spawner", "generator") instance=ExtResource("17_winscreen")]
+[node name="WinScreen" parent="." unique_id=942408384 node_paths=PackedStringArray("wave_spawner", "generator") instance=ExtResource("17_winscreen")]
 wave_spawner = NodePath("../WaveSpawner")
 generator = NodePath("../PowerGenerator")
 
-[node name="DebuggingTools" type="Node" parent="." node_paths=PackedStringArray("power_generator", "wave_spawner", "win_screen", "debug_paths")]
+[node name="DebuggingTools" type="Node" parent="." unique_id=369648648 node_paths=PackedStringArray("power_generator", "wave_spawner", "win_screen", "debug_paths")]
 script = ExtResource("18_debugtools")
 power_generator = NodePath("../PowerGenerator")
 wave_spawner = NodePath("../WaveSpawner")
 win_screen = NodePath("../WinScreen")
 debug_paths = [NodePath("../TerrainGenerator/Path3D"), NodePath("../TerrainGenerator/Path3D2"), NodePath("../TerrainGenerator/Path3D3")]
+
+[editable path="PowerGenerator"]
