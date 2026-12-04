@@ -17,6 +17,7 @@ enum projectile_enum {
 
 @export var turret_base = MeshInstance3D
 @export var turret_superstructure = MeshInstance3D
+@export var bounce_pad_mesh: Node3D
 
 @export var range: Area3D
 @export var rotation_speed = 3.0
@@ -24,12 +25,19 @@ enum projectile_enum {
 @export var projectile_force = 18
 @export var range_indicator_color: Color = Color(0.25, 0.75, 1.0, 1.0)
 
+#bouncepad
+@export var bounce_velocity: float = 12.0
+var bounce_pad_base_y_scale: float
+var bounce_pad_tween: Tween
+
 var range_indicator: RangeIndicator
 
 
 func _ready() -> void:
 	add_to_group("turrets")
 	_setup_range_indicator()
+	if bounce_pad_mesh:
+		bounce_pad_base_y_scale = bounce_pad_mesh.scale.y
 
 
 func _setup_range_indicator() -> void:
@@ -115,3 +123,22 @@ func rotate_towards_target(delta):
 	var target_angle = atan2(-direction.x, -direction.z)
 	
 	turret_superstructure.rotation.y = rotate_toward(turret_superstructure.rotation.y, target_angle, delta * rotation_speed)
+
+func _on_bounce_pad_body_entered(body: Node3D) -> void:
+	if body is CharacterBody3D and body.is_in_group("player"):
+		body.velocity.y = bounce_velocity
+		_animate_bounce_pad()
+
+
+func _animate_bounce_pad() -> void:
+	if not bounce_pad_mesh:
+		return
+
+	if is_instance_valid(bounce_pad_tween) and bounce_pad_tween.is_running():
+		bounce_pad_tween.kill()
+
+	bounce_pad_mesh.scale.y = bounce_pad_base_y_scale
+	bounce_pad_tween = create_tween()
+	bounce_pad_tween.set_trans(Tween.TRANS_LINEAR)
+	bounce_pad_tween.tween_property(bounce_pad_mesh, "scale:y", bounce_pad_base_y_scale * 5, 0.1)
+	bounce_pad_tween.tween_property(bounce_pad_mesh, "scale:y", bounce_pad_base_y_scale, 0.45)
