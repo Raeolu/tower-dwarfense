@@ -175,8 +175,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.3743887, 1.5, 8.204958)
 [node name="Basic Turret" parent="." unique_id=1079086524 instance=ExtResource("7_eamke")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.8181014, 0.5, -6.7834616)
 
-[node name="WaveSpawner" parent="." unique_id=2000539298 node_paths=PackedStringArray("spawn_points") instance=ExtResource("8_wave_spawner")]
-spawn_points = [NodePath("../SpawnPoint1"), NodePath("../SpawnPoint2"), NodePath("../SpawnPoint3")]
+[node name="WaveSpawner" parent="." unique_id=2000539298 instance=ExtResource("8_wave_spawner")]
 waves = Array[ExtResource("9_wh4bd")]([SubResource("Resource_xa0iv"), SubResource("Resource_x05el")])
 
 [node name="WaveUI" parent="." unique_id=1993282828 node_paths=PackedStringArray("wave_spawner") instance=ExtResource("9_wave_ui")]
