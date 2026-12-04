@@ -18,7 +18,7 @@ const DEFAULT_DAMAGE_OVERLAY: ShaderMaterial = preload("res://Assets/Shaders/ene
 @export var hit_flash_duration: float = 0.14
 
 var damage_particles = preload("res://Scenes/Particles/goblin_blood_particles.tscn")
-@onready var particle_spawn_position = $ParticleSpawnPosition
+@onready var particle_spawn_position: Node3D = get_node_or_null("ParticleSpawnPosition") as Node3D
 
 var health: int = 0
 var _progress: float = 0.0
@@ -68,7 +68,7 @@ func spawn_damage_particles(pos: Vector3) -> void:
 	get_tree().current_scene.add_child(particles)
 
 	if particles is Node3D:
-		particles.global_position = particle_spawn_position.global_position
+		particles.global_position = particle_spawn_position.global_position if particle_spawn_position != null else pos
 
 
 func die() -> void:
