@@ -6,6 +6,8 @@ extends PlayerState
 
 @onready var attack_test_mesh = $"../../Visuals/AttackTestMesh"
 @onready var pickaxe_hitbox = $"../../Visuals/dwarf/Armature/Skeleton3D/BoneAttachment3D/PickaxeHitbox"
+@onready var attack_sfx: AudioStreamPlayer3D = $"../../SFX/AttackHit"
+@onready var attack_miss_sfx: AudioStreamPlayer3D = $"../../SFX/AttackMiss"
 
 
 var is_signal_connected = false
@@ -34,6 +36,9 @@ func physics_update(delta: float):
 	player.rotate_to_direction(player.direction)
 
 func _on_animation_finished(anim_name: StringName) -> void:
+	if _hit_bodies.is_empty():
+		attack_miss_sfx.play()
+
 	if player.is_on_floor():
 		transition.emit("Idle")
 	else:
@@ -52,5 +57,6 @@ func _on_pickaxe_hitbox_body_entered(body: Node3D) -> void:
 		if body in _hit_bodies:
 			return
 		if body.is_in_group("enemy") or body.is_in_group("resource"):
+			attack_sfx.play()
 			_hit_bodies.append(body)
 			body.take_damage(attack_damage)

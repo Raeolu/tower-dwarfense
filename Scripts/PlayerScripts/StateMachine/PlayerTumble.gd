@@ -6,6 +6,9 @@ var _hit_bodies: Array[Node3D] = []
 @export var tumble_damage = 10
 @export var tumble_velocity_bonus = 9
 
+@onready var dash_hit: AudioStreamPlayer3D = $"../../SFX/DashHit"
+@onready var attack_hit: AudioStreamPlayer3D = $"../../SFX/AttackHit"
+
 
 func enter():
 	if player.anim_player != null:
@@ -30,6 +33,8 @@ func _on_tumble_hitbox_body_entered(body: Node3D) -> void:
 		#if body in _hit_bodies:
 			#return
 		if body.is_in_group("enemy") or body.is_in_group("resource"):
+			dash_hit.play()
+			attack_hit.play()
 			_hit_bodies.append(body)
 			body.take_damage(tumble_damage)
 			player.velocity.y = tumble_velocity_bonus

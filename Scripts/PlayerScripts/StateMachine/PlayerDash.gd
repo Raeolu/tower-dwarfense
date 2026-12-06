@@ -19,6 +19,11 @@ var _hit_bodies: Array[Node3D] = []
 var _default_shape_y: float = 0.0
 var _default_capsule_height: float = 0.0
 
+@onready var dash: AudioStreamPlayer3D = $"../../SFX/Dash"
+@onready var dash_hit: AudioStreamPlayer3D = $"../../SFX/DashHit"
+@onready var attack_hit: AudioStreamPlayer3D = $"../../SFX/AttackHit"
+
+
 
 func _ready() -> void:
 	if collision_shape != null:
@@ -29,6 +34,7 @@ func _ready() -> void:
 func enter():
 	_hit_bodies.clear()
 
+	dash.play()
 	dash_attack_hitbox.monitoring = true
 	_lift_collider_for_dash()
 	player.coyote_timer = 0.0
@@ -125,6 +131,8 @@ func _on_dash_attack_area_body_entered(body: Node3D) -> void:
 		if body in _hit_bodies:
 			return
 		if body.is_in_group("enemy") or body.is_in_group("resource"):
+			dash_hit.play()
+			attack_hit.play()
 			_hit_bodies.append(body)
 			body.take_damage(dash_attack_damage)
 			transition.emit("Tumble")
