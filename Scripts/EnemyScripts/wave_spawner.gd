@@ -45,6 +45,9 @@ var _all_waves_cleared_emitted: bool = false
 func _ready() -> void:
 	add_to_group("wave_spawner")
 
+	# the difficulty from the menu decides how many paths enemies come from (easy 1, normal 2, hard 3)
+	paths.resize(mini(paths.size(), GameSettings.path_count))
+
 	if auto_start and not waves.is_empty():
 		start_spawning()
 

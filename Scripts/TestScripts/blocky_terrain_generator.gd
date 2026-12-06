@@ -3,16 +3,19 @@ class_name BlockyTerrain
 extends Node3D
 
 ## A blocky map made of square cells. Draw the paths with Path3D children.
-## Press "Bake map" and save the scene: the game then loads that map instead of making a new one.
+## Press "Bake maps": it saves one map for each difficulty (1, 2 and 3 enemy paths),
+## and the game loads the one that fits the difficulty picked in the menu.
 
 @export_tool_button("New random map") var new_map_button := new_map
 @export_tool_button("Smooth all paths") var smooth_paths_button := smooth_paths
-@export_tool_button("Bake map") var bake_button := bake_map
+@export_tool_button("Bake maps") var bake_button := bake_map
 
 const BakedTerrain := preload("res://Scripts/World/baked_terrain.gd")
 
-@export var baked: Resource
-@export_file("*.res") var bake_path := "res://Assets/Terrain Generation/baked_map.res"
+## The enemy paths, in order: easy only uses the first one, normal the first two, hard all three.
+## Path3D children that are not in this list are always on the map.
+@export var spawn_paths: Array[Path3D] = []
+@export_dir var bake_folder := "res://Assets/Terrain Generation"
 
 @export_group("Size")
 @export var cells_per_side := 80
@@ -54,6 +57,7 @@ var heights := {} # cell -> height in metres
 var cell_types := {} # cell -> "spawn", "path", "flat", "hole", "ground" or "platform"
 var map_seed := 0
 var paths_changed := false
+var path_count := 3 # how many of the spawn paths are on this map
 
 var mesh_instance: MeshInstance3D
 var collision_shape: Shape3D
@@ -66,7 +70,12 @@ func _ready() -> void:
 		if child is Path3D:
 			child.curve_changed.connect(func(): paths_changed = true)
 
-	if baked:
+	# in the game, the difficulty from the menu decides how many paths there are
+	# (the editor always shows the map with all paths)
+	if not Engine.is_editor_hint():
+		path_count = GameSettings.path_count
+
+	if ResourceLoader.exists(bake_file()):
 		load_baked()
 	else:
 		new_map()
@@ -93,24 +102,34 @@ func generate() -> void:
 	place_ores()
 
 
-func bake_map() -> void:
-	new_map()
-	if heights.is_empty():
-		push_error("The map came out empty, so it was not saved. Restart Godot and bake again.")
-		return
-	var data := BakedTerrain.new()
-	data.mesh = mesh_instance.mesh
-	data.collision = collision_shape
-	data.cell_types = cell_types
-	for ore in ore_container.get_children():
-		data.ore_positions.append(ore.position)
+# the saved map for the current number of paths, for example baked_map_2_paths.res
+func bake_file() -> String:
+	return bake_folder.path_join("baked_map_%d_paths.res" % path_count)
 
-	ResourceSaver.save(data, bake_path, ResourceSaver.FLAG_COMPRESS)
-	baked = load(bake_path)
-	print("Map saved to ", bake_path, ". Save the scene to keep it.")
+
+# makes and saves three maps: with 1, 2 and 3 enemy paths
+func bake_map() -> void:
+	for count in [1, 2, 3]:
+		path_count = count
+		new_map()
+		if heights.is_empty():
+			push_error("The map came out empty, so it was not saved. Restart Godot and bake again.")
+			return
+
+		var data := BakedTerrain.new()
+		data.mesh = mesh_instance.mesh
+		data.collision = collision_shape
+		data.cell_types = cell_types
+		for ore in ore_container.get_children():
+			data.ore_positions.append(ore.position)
+
+		ResourceSaver.save(data, bake_file(), ResourceSaver.FLAG_COMPRESS)
+		print("Map with ", count, " paths saved to ", bake_file())
 
 
 func load_baked() -> void:
+	# CACHE_MODE_IGNORE: always read the file fresh, so a new bake shows up without restarting Godot
+	var baked: Resource = ResourceLoader.load(bake_file(), "", ResourceLoader.CACHE_MODE_IGNORE)
 	show_mesh(baked.mesh, baked.collision)
 	spawn_ores(baked.ore_positions)
 	cell_types = baked.cell_types
@@ -174,6 +193,8 @@ func measure_path_distances() -> Dictionary:
 	for child in get_children():
 		if not (child is Path3D):
 			continue
+		if not is_path_used(child):
+			continue
 		for point in child.curve.get_baked_points():
 			point = child.transform * point
 			point.y = 0
@@ -185,6 +206,14 @@ func measure_path_distances() -> Dictionary:
 					if distance < distances.get(cell, INF):
 						distances[cell] = distance
 	return distances
+
+
+# a path is on the map, unless it's one of the spawn paths that this difficulty leaves out
+func is_path_used(path: Path3D) -> bool:
+	var index := spawn_paths.find(path)
+	if index == -1:
+		return true
+	return index < path_count
 
 
 func build_mesh() -> void:

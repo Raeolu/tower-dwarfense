@@ -9,7 +9,6 @@
 [ext_resource type="PackedScene" path="res://Scenes/UI Scenes/day_night_ui.tscn" id="6_daynightui"]
 [ext_resource type="Script" uid="uid://bxpns882d250k" path="res://Scripts/EnemyScripts/wave_data.gd" id="7_wavedata"]
 [ext_resource type="Script" uid="uid://b644aklnk1vhu" path="res://Scripts/EnemyScripts/enemy_group.gd" id="8_enemygroup"]
-[ext_resource type="Resource" path="res://Assets/Terrain Generation/baked_map.res" id="9_baked"]
 [ext_resource type="PackedScene" uid="uid://bh7s6ypvr0427" path="res://Scenes/World/power_generator.tscn" id="10_generator"]
 [ext_resource type="PackedScene" uid="uid://cphk8kd86j5s6" path="res://Scenes/UI Scenes/generator_health_ui.tscn" id="11_genhpui"]
 [ext_resource type="Shader" uid="uid://cgg0dc0yexapq" path="res://Assets/Shaders/Water.tres" id="13_mvmg4"]
@@ -18,6 +17,7 @@
 [ext_resource type="PackedScene" uid="uid://1fuymu4fssg" path="res://Scenes/UI Scenes/lose_screen.tscn" id="16_losescreen"]
 [ext_resource type="PackedScene" path="res://Scenes/UI Scenes/win_screen.tscn" id="17_winscreen"]
 [ext_resource type="Script" uid="uid://cb5u1yte1pw4w" path="res://Scripts/TestScripts/debugging_tools.gd" id="18_debugtools"]
+[ext_resource type="PackedScene" path="res://Scenes/World/killbox.tscn" id="19_killbox"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_po2ia"]
 sky_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
@@ -146,9 +146,9 @@ transform = Transform3D(-0.8227946, -0.2553964, 0.5077221, 0.2702017, 0.6101415,
 light_angular_distance = 0.5
 shadow_enabled = true
 
-[node name="TerrainGenerator" type="Node3D" parent="." unique_id=2068567780]
+[node name="TerrainGenerator" type="Node3D" parent="." unique_id=2068567780 node_paths=PackedStringArray("spawn_paths")]
 script = ExtResource("1_i7ujp")
-baked = ExtResource("9_baked")
+spawn_paths = [NodePath("Path3D"), NodePath("Path3D2"), NodePath("Path3D3")]
 cells_per_side = 250
 cell_size = 1.0
 noise = SubResource("FastNoiseLite_po2ia")
@@ -226,14 +226,13 @@ mesh = SubResource("PlaneMesh_brhye")
 
 [node name="TutorialUI" parent="." unique_id=204783236 instance=ExtResource("14_tutui")]
 
-[node name="TutorialManager" type="Node" parent="." unique_id=404221602 node_paths=PackedStringArray("tutorial_ui", "day_night", "wave_spawner", "player", "power_generator", "tutorial_paths")]
+[node name="TutorialManager" type="Node" parent="." unique_id=404221602 node_paths=PackedStringArray("tutorial_ui", "day_night", "wave_spawner", "player", "power_generator")]
 script = ExtResource("15_tutmgr")
 tutorial_ui = NodePath("../TutorialUI")
 day_night = NodePath("../DayNightCycle")
 wave_spawner = NodePath("../WaveSpawner")
 player = NodePath("../Player")
 power_generator = NodePath("../PowerGenerator")
-tutorial_paths = [NodePath("../TerrainGenerator/Path3D"), NodePath("../TerrainGenerator/Path3D2"), NodePath("../TerrainGenerator/Path3D3")]
 
 [node name="LoseScreen" parent="." unique_id=137344996 node_paths=PackedStringArray("generator") instance=ExtResource("16_losescreen")]
 generator = NodePath("../PowerGenerator")
@@ -242,11 +241,16 @@ generator = NodePath("../PowerGenerator")
 wave_spawner = NodePath("../WaveSpawner")
 generator = NodePath("../PowerGenerator")
 
-[node name="DebuggingTools" type="Node" parent="." unique_id=369648648 node_paths=PackedStringArray("power_generator", "wave_spawner", "win_screen", "debug_paths")]
+[node name="DebuggingTools" type="Node" parent="." unique_id=369648648 node_paths=PackedStringArray("power_generator", "wave_spawner", "win_screen")]
 script = ExtResource("18_debugtools")
 power_generator = NodePath("../PowerGenerator")
 wave_spawner = NodePath("../WaveSpawner")
 win_screen = NodePath("../WinScreen")
-debug_paths = [NodePath("../TerrainGenerator/Path3D"), NodePath("../TerrainGenerator/Path3D2"), NodePath("../TerrainGenerator/Path3D3")]
+
+[node name="Killbox" parent="." node_paths=PackedStringArray("respawn_point") instance=ExtResource("19_killbox")]
+respawn_point = NodePath("../RespawnPoint")
+
+[node name="RespawnPoint" type="Marker3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 4)
 
 [editable path="PowerGenerator"]

@@ -2,7 +2,6 @@
 
 [ext_resource type="Script" uid="uid://bxcx2dmfsyhv6" path="res://Scenes/MainMenu/main_menu.gd" id="1_2r307"]
 [ext_resource type="Script" uid="uid://cmbfeanr3lprw" path="res://Scripts/TestScripts/blocky_terrain_generator.gd" id="1_adu2g"]
-[ext_resource type="Resource" path="res://Assets/Terrain Generation/baked_map.res" id="2_0l8wx"]
 [ext_resource type="PackedScene" uid="uid://c7acycxtn1ut6" path="res://Scenes/Resource Objects/ore.tscn" id="3_n5jej"]
 [ext_resource type="PackedScene" uid="uid://bh7s6ypvr0427" path="res://Scenes/World/power_generator.tscn" id="4_2r307"]
 [ext_resource type="Shader" uid="uid://cgg0dc0yexapq" path="res://Assets/Shaders/Water.tres" id="5_omq0y"]
@@ -64,7 +63,6 @@ shadow_enabled = true
 
 [node name="TerrainGenerator" type="Node3D" parent="." unique_id=1257907649]
 script = ExtResource("1_adu2g")
-baked = ExtResource("2_0l8wx")
 cells_per_side = 250
 cell_size = 1.0
 noise = SubResource("FastNoiseLite_rlg4b")
@@ -133,6 +131,34 @@ text = "Quit"
 [node name="BuildVersion" type="Label" parent="MenuUI/VBoxContainer" unique_id=779080574]
 layout_mode = 2
 text = "Version 0.0.8"
+
+[node name="DifficultyMenu" type="VBoxContainer" parent="MenuUI"]
+visible = false
+offset_left = 293.0
+offset_top = 378.0
+offset_right = 561.0
+offset_bottom = 527.0
+
+[node name="Title" type="Label" parent="MenuUI/DifficultyMenu"]
+layout_mode = 2
+text = "Choose difficulty"
+horizontal_alignment = 1
+
+[node name="Easy" type="Button" parent="MenuUI/DifficultyMenu"]
+layout_mode = 2
+text = "Easy  (1 path)"
+
+[node name="Normal" type="Button" parent="MenuUI/DifficultyMenu"]
+layout_mode = 2
+text = "Normal  (2 paths)"
+
+[node name="Hard" type="Button" parent="MenuUI/DifficultyMenu"]
+layout_mode = 2
+text = "Hard  (3 paths)"
+
+[node name="Back" type="Button" parent="MenuUI/DifficultyMenu"]
+layout_mode = 2
+text = "Back"
 
 [node name="Sprite3D" type="Sprite3D" parent="MenuUI" unique_id=1629701879]
 transform = Transform3D(0.355, 0, 0, 0, 0.355, 0, 0, 0, 0.355, -3.0868506, 5.011471, 0)

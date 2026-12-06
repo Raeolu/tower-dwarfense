@@ -11,13 +11,14 @@ config_version=5
 [application]
 
 config/name="Tower Dwarfense"
-run/main_scene="uid://cslxp2npj6as7"
+run/main_scene="uid://ivqh3q72h83y"
 config/features=PackedStringArray("4.7", "Forward Plus")
 config/icon="res://icon.svg"
 
 [autoload]
 
 ResourceManager="*uid://ci8fovn2kgw77"
+GameSettings="*res://Scripts/World/game_settings.gd"
 
 [display]
 
