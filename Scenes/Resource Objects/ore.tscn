@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://c7acycxtn1ut6"]
 
 [ext_resource type="Script" uid="uid://deo5rpvhd4c7r" path="res://Scripts/ResourceScripts/ore.gd" id="1_p2yev"]
+[ext_resource type="AudioStream" uid="uid://dywwtvlrysq1f" path="res://Assets/SFX/Ores/map_open.wav" id="2_xvo0g"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_brhye"]
 size = Vector3(2, 2, 2)
@@ -53,3 +54,6 @@ mesh = SubResource("BoxMesh_xvo0g")
 [node name="NavigationObstacle3D" type="NavigationObstacle3D" parent="." unique_id=568303966]
 visible = false
 radius = 1.92
+
+[node name="Destroyed" type="AudioStreamPlayer3D" parent="." unique_id=1654406248]
+stream = ExtResource("2_xvo0g")

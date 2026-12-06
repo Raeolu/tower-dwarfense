@@ -6,20 +6,28 @@
 [ext_resource type="Script" uid="uid://bjemqqanxpt37" path="res://Scripts/PlayerScripts/StateMachine/state_machine.gd" id="3_2oab2"]
 [ext_resource type="Script" uid="uid://blryeifmxbcmk" path="res://Scripts/PlayerScripts/StateMachine/PlayerIdle.gd" id="4_pu5dk"]
 [ext_resource type="Script" uid="uid://bai42gyqc0reo" path="res://Scripts/PlayerScripts/StateMachine/PlayerDash.gd" id="5_c45ss"]
+[ext_resource type="AudioStream" uid="uid://d4ix75h8mf4il" path="res://Assets/SFX/Player/Jump.wav" id="5_lfldi"]
 [ext_resource type="Script" uid="uid://b1rmf2ash3wey" path="res://Scripts/PlayerScripts/StateMachine/PlayerWalking.gd" id="5_sn0nf"]
+[ext_resource type="AudioStream" uid="uid://oxa8wk5oek6l" path="res://Assets/SFX/Player/WallJump.wav" id="6_37lem"]
 [ext_resource type="Script" uid="uid://ch7ht77dy4cfc" path="res://Scripts/PlayerScripts/StateMachine/PlayerAttack.gd" id="6_acd72"]
+[ext_resource type="AudioStream" uid="uid://bvkiwwtw6nr2q" path="res://Assets/SFX/Player/Dash.wav" id="7_37lem"]
 [ext_resource type="Script" uid="uid://dpr1kc4jf6stp" path="res://Scripts/PlayerScripts/StateMachine/PlayerJump.gd" id="7_j1pys"]
+[ext_resource type="AudioStream" uid="uid://dtkxa2gqiiqji" path="res://Assets/SFX/Player/AttackHit.wav" id="8_36ed7"]
 [ext_resource type="Script" uid="uid://c5mj4m5yk37h6" path="res://Scripts/PlayerScripts/StateMachine/PlayerFall.gd" id="8_nyhdo"]
+[ext_resource type="AudioStream" uid="uid://c8n8od6wsphis" path="res://Assets/SFX/Player/DashHit.wav" id="8_ruus3"]
 [ext_resource type="Script" uid="uid://c10p21ph1unso" path="res://Scripts/PlayerScripts/StateMachine/PlayerWallJump.gd" id="9_2f148"]
+[ext_resource type="AudioStream" uid="uid://6pk3ysnwn6f" path="res://Assets/SFX/Player/WalkGrass.ogg" id="9_4eis2"]
 [ext_resource type="Script" uid="uid://b2b4qxiyagqir" path="res://Scripts/UI Scripts/resource_counter.gd" id="9_m3tqg"]
 [ext_resource type="PackedScene" uid="uid://dnv6ysspux130" path="res://Scenes/UI Scenes/radial_menu.tscn" id="9_ow3yf"]
 [ext_resource type="PackedScene" uid="uid://b12c4ocvv04vf" path="res://Scenes/UI Scenes/pause_menu.tscn" id="9_touca"]
+[ext_resource type="AudioStream" uid="uid://b4ptqdupkteln" path="res://Assets/SFX/Player/LandGrass.ogg" id="10_ls4su"]
 [ext_resource type="Script" uid="uid://c8kn3ypnrqrsa" path="res://Scripts/PlayerScripts/StateMachine/PlayerTumble.gd" id="11_7vtu5"]
 [ext_resource type="Script" uid="uid://b6qi4vbryp0ab" path="res://Scripts/PlayerScripts/build_manager.gd" id="11_ow3yf"]
 [ext_resource type="PackedScene" uid="uid://dbw507ub7wfc" path="res://Scenes/Turret Scenes/basic_turret.tscn" id="12_j1pys"]
 [ext_resource type="PackedScene" uid="uid://bvhtagmsp0sa8" path="res://Scenes/Turret Scenes/Preview Scenes/TurretPlacementTestScene.tscn" id="13_nyhdo"]
 [ext_resource type="PackedScene" uid="uid://dlo33kff6y1ty" path="res://Scenes/Turret Scenes/artillery_turret.tscn" id="18_p2kor"]
 [ext_resource type="PackedScene" uid="uid://c1b1u2ytp06sd" path="res://Scenes/Turret Scenes/Preview Scenes/ArtilleryTurretPreviewScene.tscn" id="19_7vtu5"]
+[ext_resource type="AudioStream" uid="uid://eipkwgb0y6yu" path="res://Assets/SFX/Player/AttackMiss.wav" id="20_attack_miss"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_brhye"]
 radius = 0.40576172
@@ -54,6 +62,7 @@ script = ExtResource("1_44dyf")
 [node name="CameraPivot" type="Node3D" parent="." unique_id=1480415320]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, 0)
 script = ExtResource("2_seqbi")
+mouse_sensitivity = 0.002
 
 [node name="SpringArm3D" type="SpringArm3D" parent="CameraPivot" unique_id=346631713]
 transform = Transform3D(1, 0, 0, 0, 0.9396926, 0.34202012, 0, -0.34202012, 0.9396926, 0, 0, 0)
@@ -65,6 +74,32 @@ current = true
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1036394565]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.8120117, 0)
 shape = SubResource("CapsuleShape3D_brhye")
+
+[node name="SFX" type="Node3D" parent="." unique_id=120778427]
+
+[node name="AttackHit" type="AudioStreamPlayer3D" parent="SFX" unique_id=1338395989]
+stream = ExtResource("8_36ed7")
+
+[node name="AttackMiss" type="AudioStreamPlayer3D" parent="SFX" unique_id=1766794668]
+stream = ExtResource("20_attack_miss")
+
+[node name="Jump" type="AudioStreamPlayer3D" parent="SFX" unique_id=1094416806]
+stream = ExtResource("5_lfldi")
+
+[node name="WallJump" type="AudioStreamPlayer3D" parent="SFX" unique_id=685015080]
+stream = ExtResource("6_37lem")
+
+[node name="Dash" type="AudioStreamPlayer3D" parent="SFX" unique_id=1588485367]
+stream = ExtResource("7_37lem")
+
+[node name="DashHit" type="AudioStreamPlayer3D" parent="SFX" unique_id=1694610101]
+stream = ExtResource("8_ruus3")
+
+[node name="WalkGrass" type="AudioStreamPlayer3D" parent="SFX" unique_id=693027349]
+stream = ExtResource("9_4eis2")
+
+[node name="LandGrass" type="AudioStreamPlayer3D" parent="SFX" unique_id=220692487]
+stream = ExtResource("10_ls4su")
 
 [node name="StateMachine" type="Node" parent="." unique_id=1374031771 node_paths=PackedStringArray("initial_state")]
 script = ExtResource("3_2oab2")

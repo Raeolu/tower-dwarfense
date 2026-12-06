@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://ckg7yjugj8qjc"]
 
 [ext_resource type="Script" uid="uid://cq7c1ymr30ak4" path="res://Scripts/pickup.gd" id="1_ytx6l"]
+[ext_resource type="AudioStream" uid="uid://rnp3rsvx0bkh" path="res://Assets/SFX/Ores/GoldPickup.wav" id="2_i5v21"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_xv85a"]
 albedo_color = Color(0.8013596, 0.72079194, 0.25923786, 1)
@@ -39,5 +40,9 @@ shape = SubResource("SphereShape3D_2a0sl")
 [node name="NavigationAgent3D" type="NavigationAgent3D" parent="." unique_id=311839963]
 avoidance_enabled = true
 radius = 0.25
+
+[node name="PickupSound" type="AudioStreamPlayer" parent="." unique_id=1175743791]
+stream = ExtResource("2_i5v21")
+volume_db = -3.734
 
 [connection signal="body_entered" from="pickup box" to="." method="_on_pickup_box_body_entered"]

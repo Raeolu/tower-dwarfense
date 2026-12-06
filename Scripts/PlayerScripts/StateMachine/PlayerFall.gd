@@ -1,5 +1,8 @@
 extends PlayerState
 
+@onready var land_grass: AudioStreamPlayer3D = $"../../SFX/LandGrass"
+
+
 func enter():
 	if player.anim_player != null:
 		player.anim_player.play("FALLING", 0.4)
@@ -34,6 +37,7 @@ func physics_update(delta: float) -> void:
 
 	# Land on the floor.
 	if player.is_on_floor():
+		land_grass.play()
 		if player.direction != Vector3.ZERO:
 			transition.emit("Walking")
 		else:

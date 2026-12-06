@@ -26,7 +26,7 @@ enum projectile_enum {
 @export var range_indicator_color: Color = Color(0.25, 0.75, 1.0, 1.0)
 
 #bouncepad
-@export var bounce_velocity: float = 12.0
+@export var bounce_velocity: float = 14.0
 var bounce_pad_base_y_scale: float
 var bounce_pad_tween: Tween
 
