@@ -1,0 +1,35 @@
+[gd_scene format=3 uid="uid://cfmpm7cqa0c6"]
+
+[ext_resource type="Script" uid="uid://cfxsoxtecej22" path="res://Scripts/Turret Scripts/basic_turret.gd" id="1_1t74w"]
+[ext_resource type="PackedScene" uid="uid://ld7hq1shsrgm" path="res://Assets/Turret Models/basic_turret.glb" id="2_1t74w"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_ocrdq"]
+size = Vector3(1, 1.1516418, 1)
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_705wg"]
+radius = 20.499
+
+[node name="HomingTurret" type="StaticBody3D" unique_id=532878938 node_paths=PackedStringArray("turret_base", "turret_superstructure", "range", "projectile_spawn_position")]
+script = ExtResource("1_1t74w")
+projectile_type = 2
+turret_base = NodePath("basic_turret/Base")
+turret_superstructure = NodePath("basic_turret/Superstructure")
+range = NodePath("Range")
+projectile_spawn_position = NodePath("basic_turret/Superstructure/ProjectileSpawnPosition")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=192135172]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5758209, 0)
+shape = SubResource("BoxShape3D_ocrdq")
+
+[node name="Range" type="Area3D" parent="." unique_id=1487143841]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Range" unique_id=585362213]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.50219727, 0)
+shape = SubResource("SphereShape3D_705wg")
+
+[node name="basic_turret" parent="." unique_id=1986213583 instance=ExtResource("2_1t74w")]
+
+[node name="ProjectileSpawnPosition" type="Node3D" parent="basic_turret/Superstructure" parent_id_path=PackedInt32Array(1986213583, 1657954020) index="0" unique_id=1794625566]
+transform = Transform3D(1, 0, 0, 0, 0.69872296, -0.71539235, 0, 0.71539235, 0.69872296, 0, 0.7951386, -1.1497054)
+
+[editable path="basic_turret"]

@@ -96,6 +96,10 @@ func _select_option(buttonName: String) -> void:
 		build_manager.select_turret("cannon") 
 	elif buttonName == "Button4":
 		build_manager.select_turret("artillery") 
+	if buttonName == "Button5":
+		build_manager.select_turret("homing")
+
+
 func _update_selection() -> void:
 	var mouse_position = get_global_mouse_position()
 	var direction = mouse_position - centerPosition

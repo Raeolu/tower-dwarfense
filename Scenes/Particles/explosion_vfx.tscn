@@ -1,0 +1,9 @@
+[gd_scene format=3 uid="uid://dqv2caw8nknd8"]
+
+[ext_resource type="PackedScene" uid="uid://6okj4uhag0tm" path="res://Assets/ExplosionFXFree/assets/BinbunVFX_Vol2/ExplosionFX/effects/air/vfx_air_explosion_01.tscn" id="1_c5733"]
+[ext_resource type="Script" uid="uid://del1drbmnpbu2" path="res://Scripts/VFX scripts/explosion_vfx.gd" id="1_ndypu"]
+
+[node name="ExplosionVfx" type="Node3D" unique_id=1879681180]
+script = ExtResource("1_ndypu")
+
+[node name="VFXAirExplosion_01" parent="." unique_id=1009562564 instance=ExtResource("1_c5733")]

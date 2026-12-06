@@ -20,6 +20,8 @@
 [ext_resource type="PackedScene" uid="uid://bvhtagmsp0sa8" path="res://Scenes/Turret Scenes/Preview Scenes/TurretPlacementTestScene.tscn" id="13_nyhdo"]
 [ext_resource type="PackedScene" uid="uid://dlo33kff6y1ty" path="res://Scenes/Turret Scenes/artillery_turret.tscn" id="18_p2kor"]
 [ext_resource type="PackedScene" uid="uid://c1b1u2ytp06sd" path="res://Scenes/Turret Scenes/Preview Scenes/ArtilleryTurretPreviewScene.tscn" id="19_7vtu5"]
+[ext_resource type="PackedScene" uid="uid://cfmpm7cqa0c6" path="res://Scenes/Turret Scenes/homing_turret.tscn" id="21_qeekj"]
+[ext_resource type="PackedScene" uid="uid://dbdlkfiqrb487" path="res://Scenes/Turret Scenes/Preview Scenes/HomingTurretPreviewScene.tscn" id="22_ikacp"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_brhye"]
 radius = 0.40576172
@@ -112,7 +114,7 @@ offset_bottom = 23.0
 
 [node name="dwarf" parent="Visuals" unique_id=266381344 instance=ExtResource("1_vn1c7")]
 
-[node name="BoneAttachment3D" type="BoneAttachment3D" parent="Visuals/dwarf/Armature/Skeleton3D" parent_id_path=PackedInt32Array(266381344, 1636347922) index="11" unique_id=804986589]
+[node name="BoneAttachment3D" type="BoneAttachment3D" parent="Visuals/dwarf/Armature/Skeleton3D" parent_id_path=PackedInt32Array(266381344, 1055940411) index="11" unique_id=804986589]
 transform = Transform3D(0, 0.99999994, 0, -1, 0, -4.37114e-08, -4.37114e-08, 0, 1, 0.78377163, 1.0201006, 0.043911338)
 bone_name = "Hand.R"
 bone_idx = 3
@@ -187,6 +189,8 @@ cannon_turret = ExtResource("12_j1pys")
 turret_preview_scene = ExtResource("13_nyhdo")
 artillery_turret = ExtResource("18_p2kor")
 artillery_turret_preview_scene = ExtResource("19_7vtu5")
+homing_turret = ExtResource("21_qeekj")
+homing_turret_preview_scene = ExtResource("22_ikacp")
 
 [node name="BuildRaycast" type="RayCast3D" parent="BuildManager" unique_id=1589583072]
 collision_mask = 17

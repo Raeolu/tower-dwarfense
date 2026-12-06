@@ -4,10 +4,12 @@ var current_target = null
 var can_shoot = true
 var projectile = preload("res://Scenes/Projectiles/cannonball.tscn")
 var artillery_projectile = preload("res://Scenes/Projectiles/artillery_cannonball.tscn")
+var homing_projectile = preload("res://Scenes/Projectiles/homing_cannonball.tscn")
 
 enum projectile_enum {
 	CANNONBALL,
-	ARTILLERY_PROJECTILE
+	ARTILLERY_PROJECTILE,
+	HOMING_PROJECTILE
 }
 
 @export var shot_cooldown = 1.0
@@ -22,7 +24,7 @@ enum projectile_enum {
 @export var range: Area3D
 @export var rotation_speed = 3.0
 @export var projectile_spawn_position:Node3D
-@export var projectile_force = 18
+@export var projectile_force = 36
 @export var range_indicator_color: Color = Color(0.25, 0.75, 1.0, 1.0)
 
 #bouncepad
@@ -76,10 +78,17 @@ func instantiate_projectile():
 		
 		projectile_enum.ARTILLERY_PROJECTILE:
 			projectile_scene = artillery_projectile
+		
+		projectile_enum.HOMING_PROJECTILE:
+			projectile_scene = homing_projectile
 	
 	var instancedProjectile = projectile_scene.instantiate()
 	instancedProjectile.damage = attack_damage
 	instancedProjectile.position = projectile_spawn_position.global_position
+	
+	if instancedProjectile.get("current_target") != null:
+		instancedProjectile.current_target = current_target
+	
 	get_tree().current_scene.add_child(instancedProjectile)
 	var current_rotation = turret_superstructure.global_transform.basis.z.normalized()
 	instancedProjectile.apply_central_impulse(current_rotation * projectile_force *-1)
