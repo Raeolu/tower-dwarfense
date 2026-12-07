@@ -1,4 +1,4 @@
-extends CharacterBody3D
+﻿extends CharacterBody3D
 class_name Player
 
 @export var speed: float = 6.0
@@ -8,6 +8,14 @@ class_name Player
 @export var air_deceleration: float = 8.0
 ## Extra acceleration multiplier when turning against current momentum
 @export var turn_acceleration_multiplier: float = 2.0
+## When going faster than speed (after a dash, for example), how fast that extra speed fades away.
+## Low numbers keep momentum for longer.
+@export var ground_overspeed_drag: float = 12.0
+@export var air_overspeed_drag: float = 3.0
+## How fast you can steer while going faster than speed.
+@export var overspeed_turn_rate: float = 4.0
+## The highest ledge you walk up without jumping (the terrain steps are 0.5 high).
+@export var max_step_height: float = 0.6
 
 @export var jump_velocity: float = 6.0
 @export_range(0.0, 1.0, 0.05) var jump_cut_multiplier: float = 0.5
@@ -52,7 +60,11 @@ func _physics_process(delta: float) -> void:
 	# Get the input direction.
 	var input_dir := Input.get_vector("left", "right", "up", "down")
 	direction = (camera_pivot.global_basis * Vector3(input_dir.x, 0.0, input_dir.y)).normalized()
+
+	var horizontal_before := Vector3(velocity.x, 0.0, velocity.z)
 	move_and_slide()
+	if is_on_floor() and is_on_wall():
+		step_up(horizontal_before, delta)
 
 	# Remember jump presses for a short time (jump buffer).
 	if Input.is_action_just_pressed("jump"):
@@ -138,6 +150,16 @@ func apply_horizontal_movement(delta: float, speed_multiplier: float = 1.0) -> v
 	var current_horizontal := Vector2(velocity.x, velocity.z)
 	var target_horizontal := Vector2(direction.x, direction.z) * (speed * speed_multiplier * sprint_mult)
 
+	# Faster than normal and still holding forward: keep the speed, it only fades away slowly
+	var max_speed := speed * speed_multiplier * sprint_mult
+	if current_horizontal.length() > max_speed and current_horizontal.dot(target_horizontal) > 0.0:
+		var drag := ground_overspeed_drag if is_on_floor() else air_overspeed_drag
+		var new_speed := maxf(current_horizontal.length() - drag * delta, max_speed)
+		var new_direction := current_horizontal.normalized().lerp(target_horizontal.normalized(), overspeed_turn_rate * delta).normalized()
+		velocity.x = new_direction.x * new_speed
+		velocity.z = new_direction.y * new_speed
+		return
+
 	var accel_rate: float
 	if direction != Vector3.ZERO:
 		accel_rate = ground_acceleration if is_on_floor() else air_acceleration
@@ -150,6 +172,31 @@ func apply_horizontal_movement(delta: float, speed_multiplier: float = 1.0) -> v
 	var new_horizontal := current_horizontal.move_toward(target_horizontal, accel_rate * delta)
 	velocity.x = new_horizontal.x
 	velocity.z = new_horizontal.y
+
+
+# Walked into a low ledge: try to put the player on top of it.
+# We check three moves without really moving: up, then forward, then back down onto the ledge.
+func step_up(horizontal_velocity: Vector3, delta: float) -> void:
+	if horizontal_velocity.dot(get_wall_normal()) >= 0.0:
+		return # not walking into the wall
+	var up := Vector3.UP * max_step_height
+	var forward := horizontal_velocity.normalized() * maxf(horizontal_velocity.length() * delta, 0.3)
+	var check := global_transform
+	if test_move(check, up):
+		return # a ceiling is in the way
+	check.origin += up
+	if test_move(check, forward):
+		return # the ledge is too high
+	check.origin += forward
+	var landing := KinematicCollision3D.new()
+	if not test_move(check, -up, landing):
+		return # there is nothing to stand on
+	if landing.get_normal().y < 0.7:
+		return # not a flat top
+	global_position = check.origin + landing.get_travel()
+	# move_and_slide stopped us at the wall, give the speed back
+	velocity.x = horizontal_velocity.x
+	velocity.z = horizontal_velocity.z
 
 
 func rotate_to_direction(direction):

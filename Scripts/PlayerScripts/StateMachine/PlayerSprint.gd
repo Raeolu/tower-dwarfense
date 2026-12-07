@@ -21,6 +21,9 @@ func physics_update(delta: float):
 	if Input.is_action_just_pressed("attack"):
 		transition.emit("Attack")
 		return
+	if Input.is_action_just_pressed("slide") and $"../Slide".can_slide():
+		transition.emit("Slide")
+		return
 	if Input.is_action_just_pressed("bash") and player.can_dash:
 		transition.emit("Dash")
 		return

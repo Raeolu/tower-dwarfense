@@ -28,6 +28,8 @@
 [ext_resource type="PackedScene" uid="uid://bvhtagmsp0sa8" path="res://Scenes/Turret Scenes/Preview Scenes/TurretPlacementTestScene.tscn" id="13_nyhdo"]
 [ext_resource type="PackedScene" uid="uid://dlo33kff6y1ty" path="res://Scenes/Turret Scenes/artillery_turret.tscn" id="18_p2kor"]
 [ext_resource type="PackedScene" uid="uid://c1b1u2ytp06sd" path="res://Scenes/Turret Scenes/Preview Scenes/ArtilleryTurretPreviewScene.tscn" id="19_7vtu5"]
+[ext_resource type="Script" path="res://Scripts/PlayerScripts/StateMachine/PlayerGroundPound.gd" id="20_gpound"]
+[ext_resource type="Script" path="res://Scripts/PlayerScripts/StateMachine/PlayerSlide.gd" id="21_slide"]
 [ext_resource type="PackedScene" uid="uid://cfmpm7cqa0c6" path="res://Scenes/Turret Scenes/homing_turret.tscn" id="21_qeekj"]
 [ext_resource type="PackedScene" uid="uid://dbdlkfiqrb487" path="res://Scenes/Turret Scenes/Preview Scenes/HomingTurretPreviewScene.tscn" id="22_ikacp"]
 [ext_resource type="AudioStream" uid="uid://eipkwgb0y6yu" path="res://Assets/SFX/Player/AttackMiss.wav" id="20_attack_miss"]
@@ -144,6 +146,14 @@ player = NodePath("../..")
 
 [node name="Tumble" type="Node" parent="StateMachine" unique_id=344224325 node_paths=PackedStringArray("player")]
 script = ExtResource("11_7vtu5")
+player = NodePath("../..")
+
+[node name="GroundPound" type="Node" parent="StateMachine" node_paths=PackedStringArray("player")]
+script = ExtResource("20_gpound")
+player = NodePath("../..")
+
+[node name="Slide" type="Node" parent="StateMachine" node_paths=PackedStringArray("player")]
+script = ExtResource("21_slide")
 player = NodePath("../..")
 
 [node name="StateLabel" type="Label" parent="." unique_id=281220591]

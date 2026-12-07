@@ -6,9 +6,11 @@ signal dialogue_confirmed
 const CONTROL_ROWS: Array[Dictionary] = [
 	{"id": "move", "key": "WASD", "action": "Move"},
 	{"id": "jump", "key": "Space", "action": "Jump / Double Jump"},
-	{"id": "build", "key": "Ctrl", "action": "Build Mode"},
+	{"id": "sprint", "key": "Shift", "action": "Sprint"},
+	{"id": "build", "key": "Tab", "action": "Build Mode"},
 	{"id": "attack", "key": "LMB", "action": "Attack / Place Turret"},
 	{"id": "dash", "key": "RMB", "action": "Dash Attack"},
+	{"id": "groundpound", "key": "Ctrl", "action": "Slide / Ground Pound (in the air)"},
 	{"id": "radial", "key": "Q", "action": "Turret Menu"},
 	{"id": "pause", "key": "Esc", "action": "Pause"},
 ]

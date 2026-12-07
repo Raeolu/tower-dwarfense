@@ -23,6 +23,9 @@ func physics_update(delta: float):
 	elif Input.is_action_just_pressed("attack"):
 		transition.emit("attack")
 
+	elif Input.is_action_just_pressed("slide") and $"../Slide".can_slide():
+		transition.emit("Slide")
+
 	elif Input.is_action_just_pressed("bash") and player.can_dash == true:
 		transition.emit("Dash")
 
@@ -32,6 +35,10 @@ func physics_update(delta: float):
 	#Sets the state to idle if no direction is currently being given by the player script.
 	elif !player.direction:
 		transition.emit("Idle")
+
+	# Switched to another state above: let that state do the moving
+	if $"..".current_state != self:
+		return
 
 	# Smooth accelerationnn
 	player.apply_horizontal_movement(delta)

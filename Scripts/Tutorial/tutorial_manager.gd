@@ -130,7 +130,7 @@ func _run_storyboard_tutorial() -> void:
 	# Panel 3: Guide player to place a turret and watch it destroy the goblin.
 	tutorial_ui.highlight_controls(["build", "attack"])
 	await show_dialogue_beat(
-		"Press Ctrl to enter build mode. When in build mode, press Left Mouse Button to place a turret.",
+		"Press Tab to enter build mode. When in build mode, press Left Mouse Button to place a turret.",
 		true,
 		enemy1,
 		"Evil Goblin",

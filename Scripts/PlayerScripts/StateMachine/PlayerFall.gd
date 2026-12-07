@@ -29,6 +29,10 @@ func physics_update(delta: float) -> void:
 			transition.emit("Jump")
 			return
 
+	if Input.is_action_just_pressed("groundpound"):
+		transition.emit("GroundPound")
+		return
+
 	if Input.is_action_just_pressed("attack"):
 		transition.emit("Attack")
 		return
