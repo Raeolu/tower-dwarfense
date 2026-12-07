@@ -60,6 +60,24 @@ func exit():
 
 
 func physics_update(_delta: float):
+	# Dash cancels: jump or slide out of the dash at any moment, keeping the dash speed.
+	# The collider is lifted during the dash, so look a bit further down for the floor.
+	var grounded := player.is_near_floor(dash_step_clearance + 0.15)
+	if player.is_jump_buffered():
+		if grounded:
+			transition.emit("Jump")
+			return
+		elif player.can_wall_jump():
+			transition.emit("WallJump")
+			return
+		elif player.can_double_jump():
+			player.trigger_double_jump()
+			transition.emit("Jump")
+			return
+	if Input.is_action_just_pressed("slide") and $"../Slide".can_slide():
+		transition.emit("Slide") # in the air this becomes a dive that lands in a slide
+		return
+
 	#player.velocity.x = player.velocity.x * (player.direction.x * dash_direction_influence_multiplier)
 	#player.velocity.y = player.velocity.y * (player.direction.y * dash_direction_influence_multiplier)
 	if player.velocity.y < 0.0:

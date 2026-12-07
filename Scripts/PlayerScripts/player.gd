@@ -119,6 +119,12 @@ func will_land_soon() -> bool:
 	return test_move(global_transform, Vector3(0.0, velocity.y * jump_buffer_time, 0.0))
 
 
+## True when standing on the floor or hovering just above it (for example during a dash,
+## when the collider is lifted and is_on_floor() is false).
+func is_near_floor(distance: float = 0.15) -> bool:
+	return is_on_floor() or test_move(global_transform, Vector3.DOWN * distance)
+
+
 func can_double_jump() -> bool:
 	return air_jumps_remaining > 0
 

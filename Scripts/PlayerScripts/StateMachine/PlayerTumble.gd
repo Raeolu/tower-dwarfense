@@ -14,17 +14,42 @@ func enter():
 	if player.anim_player != null:
 		player.anim_player.play("AIRDASH", 0.2)
 	player.velocity.y += tumble_velocity_bonus
+	# Hitting something with the dash is a reward: you get your dash and double jump back,
+	# so you can chain out of the tumble.
+	player.can_dash = true
+	player.refresh_air_jumps()
 
 func physics_update(delta: float) -> void:
 	# Faster falling
 	player.apply_gravity(delta, player.fall_gravity_multiplier)
-	
+
 	player.apply_horizontal_movement(delta)
 	player.rotate_to_direction(player.direction)
-	
+
 	if player.is_on_floor():
 		transition.emit("Idle")
-	elif Input.is_action_just_pressed("bash") and player.can_dash == true:
+		return
+
+	# Ways out of the tumble: (double) jump, slide/ground pound, or dash again
+	if Input.is_action_just_pressed("jump"):
+		if player.can_wall_jump():
+			transition.emit("WallJump")
+			return
+		elif player.can_double_jump():
+			player.trigger_double_jump()
+			transition.emit("Jump")
+			return
+
+	# Same as in Jump/Fall: no direction held = ground pound, a direction held = dive into a slide
+	if Input.is_action_just_pressed("groundpound"):
+		if player.direction == Vector3.ZERO:
+			transition.emit("GroundPound")
+			return
+		elif $"../Slide".can_slide():
+			transition.emit("Slide")
+			return
+
+	if Input.is_action_just_pressed("bash") and player.can_dash and player.direction != Vector3.ZERO:
 		transition.emit("Dash")
 
 

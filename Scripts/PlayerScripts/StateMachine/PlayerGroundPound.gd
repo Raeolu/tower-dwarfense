@@ -27,7 +27,11 @@ func physics_update(delta: float) -> void:
 
 	if player.is_on_floor():
 		land()
-		transition.emit("Idle")
+		# Still holding slide and a direction: slide out of the landing
+		if Input.is_action_pressed("slide") and player.direction != Vector3.ZERO and $"../Slide".can_slide():
+			transition.emit("Slide")
+		else:
+			transition.emit("Idle")
 
 
 func land() -> void:
