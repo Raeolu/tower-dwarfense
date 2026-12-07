@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://7yb55dn8ejnk" path="res://Scripts/World/power_generator.gd" id="1_gen"]
 [ext_resource type="PackedScene" uid="uid://dq7sphr8x6qyg" path="res://Assets/Powergen/TD_PowerGen_1.5.glb" id="2_d5nbi"]
+[ext_resource type="AudioStream" uid="uid://c5kmo1i8dt8cm" path="res://Assets/SFX/PowerGen/Rocket_Explosion-004.wav" id="3_pctkm"]
 
 [sub_resource type="CylinderShape3D" id="CylinderShape3D_ncggm"]
 height = 0.24511719
@@ -42,6 +43,10 @@ collision_layer = 0
 [node name="CollisionShape3D" type="CollisionShape3D" parent="HitArea" unique_id=1628475642]
 transform = Transform3D(0.75500214, 0, 0, 0, 0.75500214, 0, 0, 0, 0.75500214, 0, 1.7651687, 0)
 shape = SubResource("Shape_hit")
+
+[node name="ExplosionSFX" type="AudioStreamPlayer3D" parent="." unique_id=1453997898]
+stream = ExtResource("3_pctkm")
+volume_db = 6.154
 
 [connection signal="area_entered" from="HitArea" to="." method="_on_hit_area_area_entered"]
 [connection signal="body_entered" from="HitArea" to="." method="_on_hit_area_body_entered"]

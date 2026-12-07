@@ -8,6 +8,9 @@ signal destroyed
 @export var explosion_scene: PackedScene = preload("res://Assets/ExplosionFXFree/assets/BinbunVFX_Vol2/ExplosionFX/effects/nuke/vfx_nuke_explosion_01.tscn")
 @export var explosion_scale: float = 1.0
 
+@onready var explosion_sfx: AudioStreamPlayer3D = $ExplosionSFX
+
+
 var health := 0
 var _is_destroyed: bool = false
 var _prewarmed_explosion: Node3D = null
@@ -48,6 +51,7 @@ func take_damage(amount: int) -> void:
 
 	if health <= 0:
 		_is_destroyed = true
+		explosion_sfx.play()
 		_trigger_explosion()
 		destroyed.emit()
 
