@@ -136,6 +136,12 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -18.032593, 1, 9.872742)
 [node name="enemy10" parent="." unique_id=192261280 instance=ExtResource("4_6g8os")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -31.238033, 1, -18.618279)
 
+[node name="enemy12" parent="." unique_id=1663117225 instance=ExtResource("4_6g8os")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -31.238033, 1, -14.160625)
+
+[node name="enemy13" parent="." unique_id=828497279 instance=ExtResource("4_6g8os")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -31.238033, 1, -16.433746)
+
 [node name="enemy11" parent="." unique_id=670834251 instance=ExtResource("4_6g8os")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 20.951664, 1, -26.031738)
 

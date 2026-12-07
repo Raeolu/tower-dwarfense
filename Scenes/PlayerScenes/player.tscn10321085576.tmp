@@ -1,0 +1,244 @@
+[gd_scene format=3 uid="uid://dp71a0m6irrn7"]
+
+[ext_resource type="Script" uid="uid://detdwr5r37u4j" path="res://Scripts/PlayerScripts/player.gd" id="1_44dyf"]
+[ext_resource type="PackedScene" uid="uid://ckelkvbvju3el" path="res://Assets/Character Models/dwarf.glb" id="1_vn1c7"]
+[ext_resource type="Script" uid="uid://d16m3w3c5n6k2" path="res://Scripts/PlayerScripts/thirdpersoncamera.gd" id="2_seqbi"]
+[ext_resource type="Script" uid="uid://bjemqqanxpt37" path="res://Scripts/PlayerScripts/StateMachine/state_machine.gd" id="3_2oab2"]
+[ext_resource type="Script" uid="uid://blryeifmxbcmk" path="res://Scripts/PlayerScripts/StateMachine/PlayerIdle.gd" id="4_pu5dk"]
+[ext_resource type="Script" uid="uid://bai42gyqc0reo" path="res://Scripts/PlayerScripts/StateMachine/PlayerDash.gd" id="5_c45ss"]
+[ext_resource type="AudioStream" uid="uid://d4ix75h8mf4il" path="res://Assets/SFX/Player/Jump.wav" id="5_lfldi"]
+[ext_resource type="Script" uid="uid://b1rmf2ash3wey" path="res://Scripts/PlayerScripts/StateMachine/PlayerWalking.gd" id="5_sn0nf"]
+[ext_resource type="AudioStream" uid="uid://oxa8wk5oek6l" path="res://Assets/SFX/Player/WallJump.wav" id="6_37lem"]
+[ext_resource type="Script" uid="uid://ch7ht77dy4cfc" path="res://Scripts/PlayerScripts/StateMachine/PlayerAttack.gd" id="6_acd72"]
+[ext_resource type="AudioStream" uid="uid://bvkiwwtw6nr2q" path="res://Assets/SFX/Player/Dash.wav" id="7_37lem"]
+[ext_resource type="Script" uid="uid://dpr1kc4jf6stp" path="res://Scripts/PlayerScripts/StateMachine/PlayerJump.gd" id="7_j1pys"]
+[ext_resource type="AudioStream" uid="uid://dtkxa2gqiiqji" path="res://Assets/SFX/Player/AttackHit.wav" id="8_36ed7"]
+[ext_resource type="Script" uid="uid://c5mj4m5yk37h6" path="res://Scripts/PlayerScripts/StateMachine/PlayerFall.gd" id="8_nyhdo"]
+[ext_resource type="AudioStream" uid="uid://c8n8od6wsphis" path="res://Assets/SFX/Player/DashHit.wav" id="8_ruus3"]
+[ext_resource type="Script" uid="uid://c10p21ph1unso" path="res://Scripts/PlayerScripts/StateMachine/PlayerWallJump.gd" id="9_2f148"]
+[ext_resource type="Script" uid="uid://b2b4qxiyagqir" path="res://Scripts/UI Scripts/resource_counter.gd" id="9_m3tqg"]
+[ext_resource type="PackedScene" uid="uid://dnv6ysspux130" path="res://Scenes/UI Scenes/radial_menu.tscn" id="9_ow3yf"]
+[ext_resource type="PackedScene" uid="uid://b12c4ocvv04vf" path="res://Scenes/UI Scenes/pause_menu.tscn" id="9_touca"]
+[ext_resource type="Script" uid="uid://c8kn3ypnrqrsa" path="res://Scripts/PlayerScripts/StateMachine/PlayerTumble.gd" id="11_7vtu5"]
+[ext_resource type="Script" uid="uid://b6qi4vbryp0ab" path="res://Scripts/PlayerScripts/build_manager.gd" id="11_ow3yf"]
+[ext_resource type="PackedScene" uid="uid://dbw507ub7wfc" path="res://Scenes/Turret Scenes/basic_turret.tscn" id="12_j1pys"]
+[ext_resource type="PackedScene" uid="uid://bvhtagmsp0sa8" path="res://Scenes/Turret Scenes/Preview Scenes/TurretPlacementTestScene.tscn" id="13_nyhdo"]
+[ext_resource type="PackedScene" uid="uid://dlo33kff6y1ty" path="res://Scenes/Turret Scenes/artillery_turret.tscn" id="18_p2kor"]
+[ext_resource type="PackedScene" uid="uid://c1b1u2ytp06sd" path="res://Scenes/Turret Scenes/Preview Scenes/ArtilleryTurretPreviewScene.tscn" id="19_7vtu5"]
+[ext_resource type="AudioStream" uid="uid://eipkwgb0y6yu" path="res://Assets/SFX/Player/AttackMiss.wav" id="20_attack_miss"]
+[ext_resource type="AudioStream" uid="uid://dkx28rh7seslh" path="res://Assets/SFX/Player/WalkGrass.wav" id="21_walk_grass"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_brhye"]
+radius = 0.40576172
+height = 1.6240234
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_bric5"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_5yleu"]
+albedo_color = Color(1, 1, 0.0627451, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_mnwos"]
+material = SubResource("StandardMaterial3D_5yleu")
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_brhye"]
+height = 1.2
+radius = 1.3
+
+[sub_resource type="LabelSettings" id="LabelSettings_xv85a"]
+font_size = 32
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_mnwos"]
+size = Vector3(3, 3, 3)
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_p2kor"]
+height = 1.5
+radius = 1.5
+
+[node name="Player" type="CharacterBody3D" unique_id=1732928329 groups=["player"]]
+collision_layer = 3
+script = ExtResource("1_44dyf")
+
+[node name="CameraPivot" type="Node3D" parent="." unique_id=1480415320]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, 0)
+script = ExtResource("2_seqbi")
+mouse_sensitivity = 0.002
+
+[node name="SpringArm3D" type="SpringArm3D" parent="CameraPivot" unique_id=346631713]
+transform = Transform3D(1, 0, 0, 0, 0.9396926, 0.34202012, 0, -0.34202012, 0.9396926, 0, 0, 0)
+spring_length = 5.0
+
+[node name="Camera3D" type="Camera3D" parent="CameraPivot/SpringArm3D" unique_id=479901416]
+current = true
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1036394565]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.8120117, 0)
+shape = SubResource("CapsuleShape3D_brhye")
+
+[node name="SFX" type="Node3D" parent="." unique_id=120778427]
+
+[node name="AttackHit" type="AudioStreamPlayer3D" parent="SFX" unique_id=1338395989]
+stream = ExtResource("8_36ed7")
+
+[node name="AttackMiss" type="AudioStreamPlayer3D" parent="SFX" unique_id=1766794668]
+stream = ExtResource("20_attack_miss")
+
+[node name="Jump" type="AudioStreamPlayer3D" parent="SFX" unique_id=1094416806]
+stream = ExtResource("5_lfldi")
+
+[node name="WallJump" type="AudioStreamPlayer3D" parent="SFX" unique_id=685015080]
+stream = ExtResource("6_37lem")
+
+[node name="Dash" type="AudioStreamPlayer3D" parent="SFX" unique_id=1588485367]
+stream = ExtResource("7_37lem")
+
+[node name="DashHit" type="AudioStreamPlayer3D" parent="SFX" unique_id=1694610101]
+stream = ExtResource("8_ruus3")
+
+[node name="WalkGrass" type="AudioStreamPlayer3D" parent="SFX" unique_id=693027349]
+stream = ExtResource("21_walk_grass")
+
+[node name="StateMachine" type="Node" parent="." unique_id=1374031771 node_paths=PackedStringArray("initial_state")]
+script = ExtResource("3_2oab2")
+initial_state = NodePath("Walking")
+
+[node name="Idle" type="Node" parent="StateMachine" unique_id=809708579 node_paths=PackedStringArray("player")]
+script = ExtResource("4_pu5dk")
+player = NodePath("../..")
+
+[node name="Walking" type="Node" parent="StateMachine" unique_id=1143180756 node_paths=PackedStringArray("player")]
+script = ExtResource("5_sn0nf")
+player = NodePath("../..")
+
+[node name="Dash" type="Node" parent="StateMachine" unique_id=365329483 node_paths=PackedStringArray("player")]
+script = ExtResource("5_c45ss")
+dash_duration = 0.5
+dash_cooldown = 1.0
+player = NodePath("../..")
+
+[node name="Attack" type="Node" parent="StateMachine" unique_id=1159068304 node_paths=PackedStringArray("player")]
+script = ExtResource("6_acd72")
+player = NodePath("../..")
+
+[node name="Jump" type="Node" parent="StateMachine" unique_id=1512249720 node_paths=PackedStringArray("player")]
+script = ExtResource("7_j1pys")
+player = NodePath("../..")
+
+[node name="Fall" type="Node" parent="StateMachine" unique_id=1172070004 node_paths=PackedStringArray("player")]
+script = ExtResource("8_nyhdo")
+player = NodePath("../..")
+
+[node name="WallJump" type="Node" parent="StateMachine" unique_id=140662510 node_paths=PackedStringArray("player")]
+script = ExtResource("9_2f148")
+player = NodePath("../..")
+
+[node name="Tumble" type="Node" parent="StateMachine" unique_id=344224325 node_paths=PackedStringArray("player")]
+script = ExtResource("11_7vtu5")
+player = NodePath("../..")
+
+[node name="StateLabel" type="Label" parent="." unique_id=281220591]
+offset_right = 40.0
+offset_bottom = 23.0
+
+[node name="Visuals" type="Node3D" parent="." unique_id=190528697]
+
+[node name="dwarf" parent="Visuals" unique_id=266381344 instance=ExtResource("1_vn1c7")]
+
+[node name="BoneAttachment3D" type="BoneAttachment3D" parent="Visuals/dwarf/Armature/Skeleton3D" parent_id_path=PackedInt32Array(266381344, 1636347922) index="11" unique_id=804986589]
+transform = Transform3D(0, 0.99999994, 0, -1, 0, -4.37114e-08, -4.37114e-08, 0, 1, 0.78377163, 1.0201006, 0.043911338)
+bone_name = "Hand.R"
+bone_idx = 3
+
+[node name="PickaxeHitbox" type="Area3D" parent="Visuals/dwarf/Armature/Skeleton3D/BoneAttachment3D" unique_id=897498984]
+monitoring = false
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Visuals/dwarf/Armature/Skeleton3D/BoneAttachment3D/PickaxeHitbox" unique_id=1313094647]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.7153282)
+shape = SubResource("BoxShape3D_bric5")
+
+[node name="FaceDirection" type="Node3D" parent="Visuals" unique_id=1422870127]
+
+[node name="AttackTestMesh" type="MeshInstance3D" parent="Visuals" unique_id=675494612]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.6631393, -1.134095)
+visible = false
+mesh = SubResource("BoxMesh_mnwos")
+
+[node name="TumbleHitbox" type="Area3D" parent="Visuals" unique_id=389616289]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Visuals/TumbleHitbox" unique_id=1812672797]
+transform = Transform3D(-4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0, 1, 0, 0.6270166, 0)
+shape = SubResource("CylinderShape3D_brhye")
+
+[node name="PlayerUI" type="Control" parent="." unique_id=1287596094]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="MarginContainer" type="MarginContainer" parent="PlayerUI" unique_id=446749101]
+layout_mode = 0
+offset_right = 1280.0
+offset_bottom = 800.0
+
+[node name="VBoxContainer" type="VBoxContainer" parent="PlayerUI/MarginContainer" unique_id=591761832]
+layout_mode = 2
+
+[node name="ResourceCounter" type="Label" parent="PlayerUI/MarginContainer/VBoxContainer" unique_id=855048298]
+layout_mode = 2
+text = "0 GOLD
+"
+label_settings = SubResource("LabelSettings_xv85a")
+horizontal_alignment = 2
+script = ExtResource("9_m3tqg")
+
+[node name="CenterContainer" type="CenterContainer" parent="PlayerUI/MarginContainer/VBoxContainer" unique_id=1608847625]
+layout_mode = 2
+
+[node name="PauseMenu" parent="PlayerUI" unique_id=843731352 instance=ExtResource("9_touca")]
+visible = false
+layout_mode = 1
+
+[node name="RadialMenu" parent="PlayerUI" unique_id=260848950 instance=ExtResource("9_ow3yf")]
+layout_mode = 0
+anchors_preset = 0
+anchor_left = 0.0
+anchor_top = 0.0
+anchor_right = 0.0
+anchor_bottom = 0.0
+offset_left = 640.0
+offset_top = 97.0
+offset_right = 640.0
+offset_bottom = 97.0
+grow_horizontal = 1
+grow_vertical = 1
+
+[node name="BuildManager" type="Node3D" parent="." unique_id=1635773627 node_paths=PackedStringArray("camera")]
+script = ExtResource("11_ow3yf")
+camera = NodePath("../CameraPivot/SpringArm3D/Camera3D")
+cannon_turret = ExtResource("12_j1pys")
+turret_preview_scene = ExtResource("13_nyhdo")
+artillery_turret = ExtResource("18_p2kor")
+artillery_turret_preview_scene = ExtResource("19_7vtu5")
+
+[node name="BuildRaycast" type="RayCast3D" parent="BuildManager" unique_id=1589583072]
+collision_mask = 17
+
+[node name="BuildAreaCheck" type="Area3D" parent="BuildManager" unique_id=1859535722]
+collision_mask = 8
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="BuildManager/BuildAreaCheck" unique_id=303240385]
+shape = SubResource("BoxShape3D_mnwos")
+
+[node name="Hitboxes" type="Node3D" parent="." unique_id=1602940252]
+
+[node name="DashAttackArea" type="Area3D" parent="Hitboxes" unique_id=1284473842]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.663, 0)
+monitoring = false
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Hitboxes/DashAttackArea" unique_id=1700969856]
+shape = SubResource("CylinderShape3D_p2kor")
+
+[connection signal="body_entered" from="Visuals/dwarf/Armature/Skeleton3D/BoneAttachment3D/PickaxeHitbox" to="StateMachine/Attack" method="_on_pickaxe_hitbox_body_entered"]
+[connection signal="body_entered" from="Visuals/TumbleHitbox" to="StateMachine/Tumble" method="_on_tumble_hitbox_body_entered"]
+[connection signal="body_entered" from="Hitboxes/DashAttackArea" to="StateMachine/Dash" method="_on_dash_attack_area_body_entered"]
+
+[editable path="Visuals/dwarf"]

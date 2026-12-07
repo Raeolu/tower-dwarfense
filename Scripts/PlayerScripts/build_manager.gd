@@ -12,6 +12,10 @@ signal turret_placed(turret: Node3D)
 @export var artillery_turret_preview_scene: PackedScene
 @export var artillery_turret_cost: int = 3
 
+@export var homing_turret: PackedScene
+@export var homing_turret_preview_scene: PackedScene
+@export var homing_turret_cost: int = 5
+
 @export var valid_range_color: Color = Color(0.2, 0.95, 0.35, 1.0)
 @export var invalid_range_color: Color = Color(0.95, 0.2, 0.2, 1.0)
 
@@ -126,6 +130,11 @@ func select_turret(type: String):
 			current_turret = artillery_turret
 			current_turret_preview = artillery_turret_preview_scene
 			current_turret_cost = artillery_turret_cost
+		"homing":
+			current_turret = homing_turret
+			current_turret_preview = homing_turret_preview_scene
+			current_turret_cost = homing_turret_cost
+		
 	update_ghost_turret()
 
 func update_ghost_turret():

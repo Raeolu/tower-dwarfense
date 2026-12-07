@@ -1,15 +1,21 @@
 extends PlayerState
 
 var jump_cut_applied: bool = false
+@onready var jump: AudioStreamPlayer3D = $"../../SFX/Jump"
+
 
 
 func enter() -> void:
 	jump_cut_applied = false
 	player.coyote_timer = 0.0
+	player.consume_jump_buffer()
 	if player.consume_double_jump_request():
 		player.velocity.y = player.double_jump_velocity
+		jump.play()
 	else:
 		player.velocity.y = player.jump_velocity
+		jump.play()
+		
 
 	if player.anim_player != null:
 		var restart_anim: bool = player.anim_player.current_animation == "JUMP"
