@@ -6,6 +6,7 @@ var jump_cut_applied: bool = false
 func enter() -> void:
 	jump_cut_applied = false
 	player.coyote_timer = 0.0
+	player.consume_jump_buffer()
 	if player.consume_double_jump_request():
 		player.velocity.y = player.double_jump_velocity
 	else:

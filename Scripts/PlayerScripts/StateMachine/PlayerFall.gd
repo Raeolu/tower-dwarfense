@@ -19,6 +19,8 @@ func physics_update(delta: float) -> void:
 		elif player.can_wall_jump():
 			transition.emit("WallJump")
 			return
+		elif player.will_land_soon():
+			pass # Keep the press buffered: it becomes a ground jump on landing instead of a double jump.
 		elif player.can_double_jump():
 			player.trigger_double_jump()
 			transition.emit("Jump")
@@ -34,7 +36,14 @@ func physics_update(delta: float) -> void:
 
 	# Land on the floor.
 	if player.is_on_floor():
-		if player.direction != Vector3.ZERO:
+		# Buffered jump: hop straight away so no speed or animation is lost on landing.
+		if player.is_jump_buffered():
+			# Only keep sprint speed if sprint is still held (Walking normally resets this).
+			player.is_sprinting = player.is_sprinting and Input.is_action_pressed("sprint")
+			transition.emit("Jump")
+		elif player.direction != Vector3.ZERO and Input.is_action_pressed("sprint"):
+			transition.emit("Sprint")
+		elif player.direction != Vector3.ZERO:
 			transition.emit("Walking")
 		else:
 			transition.emit("Idle")

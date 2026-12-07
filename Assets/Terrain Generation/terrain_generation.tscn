@@ -23,6 +23,7 @@ sky_material = SubResource("ProceduralSkyMaterial_po2ia")
 
 [sub_resource type="Environment" id="Environment_g517b"]
 background_mode = 2
+background_energy_multiplier = 3.0
 sky = SubResource("Sky_wywc6")
 ambient_light_energy = 0.3
 glow_enabled = true
@@ -167,6 +168,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -20.63963, 1.0000057, 92.6971
 script = ExtResource("3_daynight")
 day_length = 60.0
 night_length = 60.0
+start_time = 10.0
 sun = NodePath("../DirectionalLight3D")
 moon = NodePath("../Moon")
 world_environment = NodePath("../WorldEnvironment")

@@ -13,6 +13,7 @@ var is_signal_connected = false
 
 
 func enter():
+	player.is_sprinting = false
 	pickaxe_hitbox.monitoring = true
 	if player.anim_player != null:
 		player.anim_player.play("ATTACK", 0.1)

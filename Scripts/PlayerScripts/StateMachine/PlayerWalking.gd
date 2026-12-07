@@ -3,6 +3,8 @@ extends PlayerState
 func enter():
 	if player.anim_player != null:
 		player.anim_player.play("WALK", 0.2)
+		
+	player.is_sprinting = false
 
 func exit():
 	pass
@@ -10,7 +12,7 @@ func exit():
 func physics_update(delta: float):
 	if not player.is_on_floor():
 		transition.emit("Fall")
-	elif Input.is_action_just_pressed("jump"):
+	elif player.is_jump_buffered():
 		transition.emit("Jump")
 	elif Input.is_action_just_pressed("attack"):
 		transition.emit("attack")
@@ -18,6 +20,9 @@ func physics_update(delta: float):
 	elif Input.is_action_just_pressed("bash") and player.can_dash == true:
 		transition.emit("Dash")
 
+	elif Input.is_action_pressed("sprint") and player.direction:
+		transition.emit("Sprint")
+	
 	#Sets the state to idle if no direction is currently being given by the player script.
 	elif !player.direction:
 		transition.emit("Idle")

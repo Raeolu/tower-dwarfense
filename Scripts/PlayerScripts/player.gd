@@ -15,6 +15,8 @@ class_name Player
 @export var fall_gravity_multiplier: float = 1.4
 ## Grace time (in seconds) after walking off a ledge during which the player can still jump.
 @export var coyote_time: float = 0.15
+## How long (in seconds) a jump press is remembered, so pressing just before landing still jumps.
+@export var jump_buffer_time: float = 0.12
 
 @export var double_jump_velocity: float = 6.0
 ## Number of extra mid-air jumps allowed before touching the floor or wall-jumping.
@@ -25,11 +27,14 @@ class_name Player
 @export var wall_jump_parallel_speed: float = 6.0
 @export var wall_jump_control_lock_time: float = 0.1
 @export var wall_coyote_time: float = 0.15
+@export var sprint_multiplier: float = 1.6
+var is_sprinting: bool = false
 
 var direction: Vector3 = Vector3.ZERO
 var can_dash: bool = true
 ## See miro for Celeste example
 var coyote_timer: float = 0.0
+var jump_buffer_timer: float = 0.0
 var wall_coyote_timer: float = 0.0
 var last_wall_normal: Vector3 = Vector3.ZERO
 var air_jumps_remaining: int = 0
@@ -48,6 +53,12 @@ func _physics_process(delta: float) -> void:
 	var input_dir := Input.get_vector("left", "right", "up", "down")
 	direction = (camera_pivot.global_basis * Vector3(input_dir.x, 0.0, input_dir.y)).normalized()
 	move_and_slide()
+
+	# Remember jump presses for a short time (jump buffer).
+	if Input.is_action_just_pressed("jump"):
+		jump_buffer_timer = jump_buffer_time
+	else:
+		jump_buffer_timer = max(0.0, jump_buffer_timer - delta)
 
 	# Update floor coyote timer and refresh air jumps when grounded.
 	if is_on_floor():
@@ -81,6 +92,21 @@ func can_wall_jump() -> bool:
 	return not is_on_floor() and Vector3(get_wall_jump_normal().x, 0.0, get_wall_jump_normal().z).length_squared() > 0.001
 
 
+func is_jump_buffered() -> bool:
+	return jump_buffer_timer > 0.0
+
+
+func consume_jump_buffer() -> void:
+	jump_buffer_timer = 0.0
+
+
+## True when falling and the floor will be reached within the jump buffer window.
+func will_land_soon() -> bool:
+	if velocity.y >= 0.0:
+		return false
+	return test_move(global_transform, Vector3(0.0, velocity.y * jump_buffer_time, 0.0))
+
+
 func can_double_jump() -> bool:
 	return air_jumps_remaining > 0
 
@@ -107,8 +133,10 @@ func apply_gravity(delta: float, gravity_multiplier: float = 1.0) -> void:
 
 
 func apply_horizontal_movement(delta: float, speed_multiplier: float = 1.0) -> void:
+	var sprint_mult := sprint_multiplier if is_sprinting else 1.0
+	
 	var current_horizontal := Vector2(velocity.x, velocity.z)
-	var target_horizontal := Vector2(direction.x, direction.z) * (speed * speed_multiplier)
+	var target_horizontal := Vector2(direction.x, direction.z) * (speed * speed_multiplier * sprint_mult)
 
 	var accel_rate: float
 	if direction != Vector3.ZERO:

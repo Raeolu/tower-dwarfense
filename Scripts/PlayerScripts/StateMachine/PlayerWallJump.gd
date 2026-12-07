@@ -7,6 +7,7 @@ var control_lock_timer: float = 0.0
 func enter() -> void:
 	jump_cut_applied = false
 	player.coyote_timer = 0.0
+	player.consume_jump_buffer()
 	control_lock_timer = player.wall_jump_control_lock_time
 
 	var wall_normal: Vector3 = player.get_wall_jump_normal()
