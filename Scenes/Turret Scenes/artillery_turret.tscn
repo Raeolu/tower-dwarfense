@@ -24,7 +24,7 @@ shape = SubResource("BoxShape3D_ocrdq")
 [node name="artillery_turret" parent="." unique_id=1672878003 instance=ExtResource("1_edxbl")]
 
 [node name="ProjectileSpawnPosition" type="Node3D" parent="artillery_turret/Superstructure" parent_id_path=PackedInt32Array(1672878003, 92388361) index="0" unique_id=1794625566]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.2972142, -1.5054414)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.20673352, -1.7002764)
 
 [node name="Range" type="Area3D" parent="." unique_id=1487143841]
 

@@ -1,9 +1,12 @@
 [gd_scene format=3 uid="uid://bvhtagmsp0sa8"]
 
-[ext_resource type="PackedScene" uid="uid://ld7hq1shsrgm" path="res://Assets/Turret Models/basic_turret.glb" id="1_exjwl"]
+[ext_resource type="PackedScene" uid="uid://p5okvou2k3pm" path="res://Assets/Turret Models/TD_Cannon_2.6_base.glb" id="1_baidi"]
+[ext_resource type="PackedScene" uid="uid://ccktvj1h6tt52" path="res://Assets/Turret Models/TD_Cannon_2.6_superstructure.glb" id="2_kg8c6"]
 
 [node name="TurretPlacementTestScene" type="Node3D" unique_id=1680206755]
 
-[node name="basic_turret" parent="." unique_id=1986213583 instance=ExtResource("1_exjwl")]
+[node name="TD_Cannon_2_6_base" parent="." unique_id=1169025530 instance=ExtResource("1_baidi")]
+transform = Transform3D(0.755, 0, 0, 0, 0.755, 0, 0, 0, 0.755, 0, 0, 0)
 
-[editable path="basic_turret"]
+[node name="TD_Cannon_2_6_superstructure" parent="." unique_id=524437495 instance=ExtResource("2_kg8c6")]
+transform = Transform3D(0.755, 0, 0, 0, 0.755, 0, 0, 0, 0.755, 0, 0, 0)

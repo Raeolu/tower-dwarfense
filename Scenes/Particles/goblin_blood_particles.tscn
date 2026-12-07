@@ -1,0 +1,34 @@
+[gd_scene format=3 uid="uid://bpx8wyh5d35p5"]
+
+[ext_resource type="Script" uid="uid://dixkkwi784xqp" path="res://Scripts/VFX scripts/basic_particle_script.gd" id="1_ppxtv"]
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_mnwos"]
+angle_min = -720.0
+angle_max = 720.0
+direction = Vector3(1, 1, 0)
+spread = 74.647
+initial_velocity_min = 5.0
+initial_velocity_max = 10.0
+angular_velocity_min = -221.54001
+angular_velocity_max = 132.91998
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ppxtv"]
+shading_mode = 0
+albedo_color = Color(0.4520532, 0.66129285, 0, 1)
+billboard_mode = 1
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_brhye"]
+material = SubResource("StandardMaterial3D_ppxtv")
+size = Vector2(0.05, 0.05)
+orientation = 2
+
+[node name="GoblinBloodParticles" type="Node3D" unique_id=124594301]
+script = ExtResource("1_ppxtv")
+
+[node name="GPUParticles3D" type="GPUParticles3D" parent="." unique_id=1362215382]
+emitting = false
+amount = 16
+one_shot = true
+explosiveness = 1.0
+process_material = SubResource("ParticleProcessMaterial_mnwos")
+draw_pass_1 = SubResource("PlaneMesh_brhye")

@@ -1,0 +1,34 @@
+[gd_scene format=3 uid="uid://wky8jp67jwre"]
+
+[ext_resource type="Script" uid="uid://cjtxkwuyml1id" path="res://Scripts/Projectile Scripts/homing_cannonball.gd" id="1_cfpyf"]
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_brhye"]
+radius = 0.25
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_brhye"]
+transparency = 1
+albedo_color = Color(3.9007, 6.410445, 10.175062, 0.2784314)
+
+[sub_resource type="SphereMesh" id="SphereMesh_brhye"]
+material = SubResource("StandardMaterial3D_brhye")
+radius = 0.125
+height = 0.25
+
+[node name="HomingCannonball" type="RigidBody3D" unique_id=1073471968]
+collision_layer = 0
+collision_mask = 0
+script = ExtResource("1_cfpyf")
+damage = 5
+
+[node name="Hitbox" type="Area3D" parent="." unique_id=2055156043]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Hitbox" unique_id=250128242]
+shape = SubResource("SphereShape3D_brhye")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1407327847]
+mesh = SubResource("SphereMesh_brhye")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=2004972680]
+shape = SubResource("SphereShape3D_brhye")
+
+[connection signal="body_entered" from="Hitbox" to="." method="_on_hitbox_body_entered"]

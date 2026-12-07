@@ -2,6 +2,7 @@ extends PlayerState
 
 var jump_cut_applied: bool = false
 var control_lock_timer: float = 0.0
+@onready var wall_jump: AudioStreamPlayer3D = $"../../SFX/WallJump"
 
 
 func enter() -> void:
@@ -38,6 +39,7 @@ func enter() -> void:
 	player.velocity.x = new_horiz_vel.x
 	player.velocity.z = new_horiz_vel.z
 	player.velocity.y = player.wall_jump_velocity
+	wall_jump.play()
 
 	# Face the actual direction of travel rather than strictly the wall normal
 	if new_horiz_vel.length_squared() > 0.001:

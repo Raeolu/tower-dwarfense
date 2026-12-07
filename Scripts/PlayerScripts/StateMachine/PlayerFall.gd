@@ -1,5 +1,8 @@
 extends PlayerState
 
+@onready var land_grass: AudioStreamPlayer3D = $"../../SFX/LandGrass"
+
+
 func enter():
 	if player.anim_player != null:
 		player.anim_player.play("FALLING", 0.4)
@@ -36,6 +39,8 @@ func physics_update(delta: float) -> void:
 
 	# Land on the floor.
 	if player.is_on_floor():
+		land_grass.play()
+		if player.direction != Vector3.ZERO:
 		# Buffered jump: hop straight away so no speed or animation is lost on landing.
 		if player.is_jump_buffered():
 			# Only keep sprint speed if sprint is still held (Walking normally resets this).

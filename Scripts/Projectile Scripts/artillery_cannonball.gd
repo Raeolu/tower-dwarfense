@@ -1,15 +1,16 @@
 extends RigidBody3D
 
-@export var speed: float = 20.0
-@export var turn_speed: float = 6.0
-@export var damage: int = 5
+@export var damage: int = 10
 
-var homing_enabled := false
-var target: Node3D
+var _has_hit: bool = false
+
+var cannonball_particles = preload("res://Scenes/Particles/cannonball_explosion.tscn")
+var vfx_explosion = preload("res://Scenes/Particles/explosion_vfx.tscn")
+
+@onready var explosion_hitbox: Area3D = $ExplosionHitbox
 
 
 func _ready() -> void:
-	# Destroy after 10 seconds
 	await get_tree().create_timer(10.0).timeout
 	queue_free()
 
@@ -17,57 +18,40 @@ func _ready() -> void:
 func _physics_process(delta: float) -> void:
 	linear_velocity.y = 0.0
 
-	# Enable homing after 2 seconds
-	if !homing_enabled:
-		homing_enabled = true
-		await get_tree().create_timer(2.0).timeout
-
-	if !homing_enabled:
-		return
-
-	# Find a new target if needed
-	if !is_instance_valid(target):
-		target = get_nearest_enemy()
-
-	if is_instance_valid(target):
-		home_towards_target(delta)
-
-
-func home_towards_target(delta: float) -> void:
-	var desired_direction = global_position.direction_to(target.global_position)
-
-	var current_direction = linear_velocity.normalized()
-
-	var new_direction = current_direction.lerp(
-		desired_direction,
-		turn_speed * delta
-	).normalized()
-
-	linear_velocity = new_direction * speed
-
-	look_at(global_position + new_direction, Vector3.UP)
-
-
-func get_nearest_enemy() -> Node3D:
-	var enemies = get_tree().get_nodes_in_group("enemy")
-
-	var closest_enemy: Node3D = null
-	var closest_distance := INF
-
-	for enemy in enemies:
-		if !is_instance_valid(enemy):
-			continue
-
-		var distance = global_position.distance_squared_to(enemy.global_position)
-
-		if distance < closest_distance:
-			closest_distance = distance
-			closest_enemy = enemy
-
-	return closest_enemy
-
 
 func _on_hitbox_body_entered(body: Node3D) -> void:
-	if body.is_in_group("enemy"):
-		body.take_damage(damage)
-		queue_free()
+	if _has_hit:
+		return
+
+	_has_hit = true
+
+	explode()
+
+
+func explode() -> void:
+	# Damage every enemy inside the explosion area
+	for body in explosion_hitbox.get_overlapping_bodies():
+		if body.is_in_group("enemy"):
+			if body.has_method("take_damage"):
+				body.take_damage(damage)
+
+	spawn_damage_particles(global_position)
+	spawn_explosion(global_position)
+	queue_free()
+
+
+func spawn_damage_particles(pos: Vector3) -> void:
+	var particles = cannonball_particles.instantiate()
+
+	get_tree().current_scene.add_child(particles)
+
+	if particles is Node3D:
+		particles.global_position = pos
+
+func spawn_explosion(pos: Vector3):
+	var explosion_effect = vfx_explosion.instantiate()
+	
+	get_tree().current_scene.add_child(explosion_effect)
+	
+	if explosion_effect is Node3D:
+		explosion_effect.global_position = pos
