@@ -29,9 +29,14 @@ func physics_update(delta: float) -> void:
 			transition.emit("Jump")
 			return
 
+	# Slide button in the air: no direction held = ground pound, a direction held = dive into a slide
 	if Input.is_action_just_pressed("groundpound"):
-		transition.emit("GroundPound")
-		return
+		if player.direction == Vector3.ZERO:
+			transition.emit("GroundPound")
+			return
+		elif $"../Slide".can_slide():
+			transition.emit("Slide")
+			return
 
 	if Input.is_action_just_pressed("attack"):
 		transition.emit("Attack")
