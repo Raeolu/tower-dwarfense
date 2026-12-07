@@ -1,7 +1,11 @@
 [gd_scene format=3 uid="uid://c1b1u2ytp06sd"]
 
 [ext_resource type="PackedScene" uid="uid://74nmifkc2vng" path="res://Assets/Turret Models/artillery_turret.glb" id="1_eg7m2"]
+[ext_resource type="PackedScene" uid="uid://btefbnadwb0p7" path="res://Assets/Turret Models/TD_artillary_1.0.3.glb" id="2_ollay"]
 
 [node name="ArtilleryTurretPreviewScene" type="Node3D" unique_id=463348329]
 
 [node name="artillery_turret" parent="." unique_id=2043106367 instance=ExtResource("1_eg7m2")]
+visible = false
+
+[node name="TD_artillary_1_0_3" parent="." unique_id=1561029779 instance=ExtResource("2_ollay")]

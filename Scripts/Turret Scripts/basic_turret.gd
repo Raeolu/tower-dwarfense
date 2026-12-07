@@ -23,8 +23,10 @@ enum projectile_enum {
 
 @export var range: Area3D
 @export var rotation_speed = 3.0
+@export var turret_yaw_offset: float = 0.0
 @export var projectile_spawn_position:Node3D
 @export var projectile_force = 36
+@export var projectile_direction_multiplier: float = -1.0
 @export var range_indicator_color: Color = Color(0.25, 0.75, 1.0, 1.0)
 
 #bouncepad
@@ -38,6 +40,8 @@ var range_indicator: RangeIndicator
 func _ready() -> void:
 	add_to_group("turrets")
 	_setup_range_indicator()
+	if turret_yaw_offset != 0.0:
+		turret_superstructure.rotation.y = turret_yaw_offset
 	if bounce_pad_mesh:
 		bounce_pad_base_y_scale = bounce_pad_mesh.scale.y
 
@@ -91,7 +95,7 @@ func instantiate_projectile():
 	
 	get_tree().current_scene.add_child(instancedProjectile)
 	var current_rotation = turret_superstructure.global_transform.basis.z.normalized()
-	instancedProjectile.apply_central_impulse(current_rotation * projectile_force *-1)
+	instancedProjectile.apply_central_impulse(current_rotation * projectile_force * projectile_direction_multiplier)
 
 func start_cooldown():
 	can_shoot = false
@@ -129,7 +133,7 @@ func rotate_towards_target(delta):
 	if direction == Vector3.ZERO:
 		return
 	
-	var target_angle = atan2(-direction.x, -direction.z)
+	var target_angle = atan2(-direction.x, -direction.z) + turret_yaw_offset
 	
 	turret_superstructure.rotation.y = rotate_toward(turret_superstructure.rotation.y, target_angle, delta * rotation_speed)
 
