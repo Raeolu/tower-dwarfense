@@ -34,7 +34,7 @@ func enter() -> void:
 	if diving:
 		player.velocity.y = -dive_speed
 	if player.anim_player != null:
-		player.anim_player.play("SLIDE", 0.1)
+		player.anim_player.play("SLIDE", 0.2)
 
 
 func physics_update(delta: float) -> void:

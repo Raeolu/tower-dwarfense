@@ -10,8 +10,8 @@
 [ext_resource type="Script" uid="uid://b1rmf2ash3wey" path="res://Scripts/PlayerScripts/StateMachine/PlayerWalking.gd" id="5_sn0nf"]
 [ext_resource type="AudioStream" uid="uid://oxa8wk5oek6l" path="res://Assets/SFX/Player/WallJump.wav" id="6_37lem"]
 [ext_resource type="Script" uid="uid://ch7ht77dy4cfc" path="res://Scripts/PlayerScripts/StateMachine/PlayerAttack.gd" id="6_acd72"]
-[ext_resource type="AudioStream" uid="uid://bvkiwwtw6nr2q" path="res://Assets/SFX/Player/Dash.wav" id="7_37lem"]
 [ext_resource type="Script" uid="uid://dnsl6appwfsud" path="res://Scripts/PlayerScripts/StateMachine/PlayerSprint.gd" id="7_7vtu5"]
+[ext_resource type="AudioStream" uid="uid://bvkiwwtw6nr2q" path="res://Assets/SFX/Player/Dash.wav" id="7_37lem"]
 [ext_resource type="Script" uid="uid://dpr1kc4jf6stp" path="res://Scripts/PlayerScripts/StateMachine/PlayerJump.gd" id="7_j1pys"]
 [ext_resource type="AudioStream" uid="uid://dtkxa2gqiiqji" path="res://Assets/SFX/Player/AttackHit.wav" id="8_36ed7"]
 [ext_resource type="Script" uid="uid://c5mj4m5yk37h6" path="res://Scripts/PlayerScripts/StateMachine/PlayerFall.gd" id="8_nyhdo"]
@@ -28,11 +28,11 @@
 [ext_resource type="PackedScene" uid="uid://bvhtagmsp0sa8" path="res://Scenes/Turret Scenes/Preview Scenes/TurretPlacementTestScene.tscn" id="13_nyhdo"]
 [ext_resource type="PackedScene" uid="uid://dlo33kff6y1ty" path="res://Scenes/Turret Scenes/artillery_turret.tscn" id="18_p2kor"]
 [ext_resource type="PackedScene" uid="uid://c1b1u2ytp06sd" path="res://Scenes/Turret Scenes/Preview Scenes/ArtilleryTurretPreviewScene.tscn" id="19_7vtu5"]
-[ext_resource type="Script" path="res://Scripts/PlayerScripts/StateMachine/PlayerGroundPound.gd" id="20_gpound"]
-[ext_resource type="Script" path="res://Scripts/PlayerScripts/StateMachine/PlayerSlide.gd" id="21_slide"]
-[ext_resource type="PackedScene" uid="uid://cfmpm7cqa0c6" path="res://Scenes/Turret Scenes/homing_turret.tscn" id="21_qeekj"]
-[ext_resource type="PackedScene" uid="uid://dbdlkfiqrb487" path="res://Scenes/Turret Scenes/Preview Scenes/HomingTurretPreviewScene.tscn" id="22_ikacp"]
 [ext_resource type="AudioStream" uid="uid://eipkwgb0y6yu" path="res://Assets/SFX/Player/AttackMiss.wav" id="20_attack_miss"]
+[ext_resource type="Script" uid="uid://hp0o4vn1o1c4" path="res://Scripts/PlayerScripts/StateMachine/PlayerGroundPound.gd" id="20_gpound"]
+[ext_resource type="PackedScene" uid="uid://cfmpm7cqa0c6" path="res://Scenes/Turret Scenes/homing_turret.tscn" id="21_qeekj"]
+[ext_resource type="Script" uid="uid://csnbi7e76kq3a" path="res://Scripts/PlayerScripts/StateMachine/PlayerSlide.gd" id="21_slide"]
+[ext_resource type="PackedScene" uid="uid://dbdlkfiqrb487" path="res://Scenes/Turret Scenes/Preview Scenes/HomingTurretPreviewScene.tscn" id="22_ikacp"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_brhye"]
 radius = 0.40576172
@@ -148,11 +148,11 @@ player = NodePath("../..")
 script = ExtResource("11_7vtu5")
 player = NodePath("../..")
 
-[node name="GroundPound" type="Node" parent="StateMachine" node_paths=PackedStringArray("player")]
+[node name="GroundPound" type="Node" parent="StateMachine" unique_id=1673935777 node_paths=PackedStringArray("player")]
 script = ExtResource("20_gpound")
 player = NodePath("../..")
 
-[node name="Slide" type="Node" parent="StateMachine" node_paths=PackedStringArray("player")]
+[node name="Slide" type="Node" parent="StateMachine" unique_id=696351584 node_paths=PackedStringArray("player")]
 script = ExtResource("21_slide")
 player = NodePath("../..")
 
@@ -164,11 +164,12 @@ offset_bottom = 23.0
 
 [node name="dwarf" parent="Visuals" unique_id=266381344 instance=ExtResource("1_vn1c7")]
 
-[node name="BoneAttachment3D" type="BoneAttachment3D" parent="Visuals/dwarf/Armature/Skeleton3D" parent_id_path=PackedInt32Array(266381344, 1055940411) index="11" unique_id=804986589]
-[node name="BoneAttachment3D" type="BoneAttachment3D" parent="Visuals/dwarf/Armature/Skeleton3D" parent_id_path=PackedInt32Array(266381344, 1610615058) index="11" unique_id=804986589]
+[node name="BoneAttachment3D2" type="BoneAttachment3D" parent="Visuals/dwarf/Armature/Skeleton3D" parent_id_path=PackedInt32Array(266381344, 76315464) index="11" unique_id=804986589]
 transform = Transform3D(0, 0.99999994, 0, -1, 0, -4.37114e-08, -4.37114e-08, 0, 1, 0.78377163, 1.0201006, 0.043911338)
 bone_name = "Hand.R"
 bone_idx = 3
+
+[node name="BoneAttachment3D" type="BoneAttachment3D" parent="Visuals/dwarf/Armature/Skeleton3D" parent_id_path=PackedInt32Array(266381344, 76315464) index="12" unique_id=253031357]
 
 [node name="PickaxeHitbox" type="Area3D" parent="Visuals/dwarf/Armature/Skeleton3D/BoneAttachment3D" unique_id=897498984]
 monitoring = false
