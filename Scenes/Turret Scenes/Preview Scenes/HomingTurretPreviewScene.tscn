@@ -1,7 +1,15 @@
 [gd_scene format=3 uid="uid://dbdlkfiqrb487"]
 
 [ext_resource type="PackedScene" uid="uid://dfp01fxyi0uvr" path="res://Assets/Textures/basic_turret.glb" id="1_4usvh"]
+[ext_resource type="PackedScene" uid="uid://dxiusha5qc08j" path="res://Assets/Turret Models/TD_Homing_1.0.1_superstructure.glb" id="2_5af1c"]
+[ext_resource type="PackedScene" uid="uid://p5okvou2k3pm" path="res://Assets/Turret Models/TD_Cannon_2.6_base.glb" id="3_u2adw"]
 
 [node name="ArtilleryTurretPreviewScene" type="Node3D" unique_id=463348329]
 
 [node name="basic_turret" parent="." unique_id=356054048 instance=ExtResource("1_4usvh")]
+visible = false
+
+[node name="TD_Homing_1_0_1_superstructure" parent="." unique_id=1217019865 instance=ExtResource("2_5af1c")]
+transform = Transform3D(1.235, 0, 0, 0, 1.235, 0, 0, 0, 1.235, 0, -0.19008505, 0)
+
+[node name="TD_Cannon_2_6_base" parent="." unique_id=1169025530 instance=ExtResource("3_u2adw")]
