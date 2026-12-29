@@ -29,6 +29,12 @@ window/size/viewport_height=800
 
 enabled=PackedStringArray("res://addons/godot_git/plugin.cfg")
 
+[file_customization]
+
+folder_colors={
+"res://Scenes/": "red"
+}
+
 [global_group]
 
 enemy=""
