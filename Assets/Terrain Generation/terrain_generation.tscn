@@ -28,7 +28,6 @@ sky_material = SubResource("ProceduralSkyMaterial_po2ia")
 
 [sub_resource type="Environment" id="Environment_g517b"]
 background_mode = 2
-background_energy_multiplier = 3.0
 sky = SubResource("Sky_wywc6")
 ambient_light_energy = 0.3
 glow_enabled = true
@@ -149,6 +148,8 @@ shadow_enabled = true
 
 [node name="TerrainGenerator" type="Node3D" parent="." unique_id=2068567780]
 script = ExtResource("1_i7ujp")
+baked = null
+bake_path = "res://Assets/Terrain Generation/baked_map.res"
 cells_per_side = 250
 cell_size = 1.0
 noise = SubResource("FastNoiseLite_po2ia")
@@ -179,6 +180,9 @@ curve = SubResource("Curve3D_mvmg4")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 4)
 
 [node name="PowerGenerator" parent="." unique_id=1049690298 instance=ExtResource("10_generator")]
+
+[node name="ExplosionSFX" parent="PowerGenerator" index="5" unique_id=1453997898]
+stream = null
 
 [node name="Moon" type="DirectionalLight3D" parent="." unique_id=613256692]
 visible = false
@@ -247,10 +251,10 @@ power_generator = NodePath("../PowerGenerator")
 wave_spawner = NodePath("../WaveSpawner")
 win_screen = NodePath("../WinScreen")
 
-[node name="Killbox" parent="." unique_id=1468696456 node_paths=PackedStringArray("respawn_point") instance=ExtResource("19_killbox")]
+[node name="Killbox" parent="." unique_id=176422200 node_paths=PackedStringArray("respawn_point") instance=ExtResource("19_killbox")]
 respawn_point = NodePath("../RespawnPoint")
 
-[node name="RespawnPoint" type="Marker3D" parent="." unique_id=220103730]
+[node name="RespawnPoint" type="Marker3D" parent="." unique_id=240954618]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 4)
 
 [editable path="PowerGenerator"]

@@ -14,7 +14,7 @@ func enter() -> void:
 	timer = hang_time
 	player.velocity = Vector3.ZERO
 	if player.anim_player != null:
-		player.anim_player.play("FALLING", 0.1)
+		player.anim_player.play("GROUNDPOUND", 0.2)
 
 
 func physics_update(delta: float) -> void:
