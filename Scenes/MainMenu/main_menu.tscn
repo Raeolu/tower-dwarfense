@@ -132,31 +132,31 @@ text = "Quit"
 layout_mode = 2
 text = "Version 0.0.8"
 
-[node name="DifficultyMenu" type="VBoxContainer" parent="MenuUI"]
+[node name="DifficultyMenu" type="VBoxContainer" parent="MenuUI" unique_id=555529188]
 visible = false
 offset_left = 293.0
 offset_top = 378.0
 offset_right = 561.0
 offset_bottom = 527.0
 
-[node name="Title" type="Label" parent="MenuUI/DifficultyMenu"]
+[node name="Title" type="Label" parent="MenuUI/DifficultyMenu" unique_id=777970000]
 layout_mode = 2
 text = "Choose difficulty"
 horizontal_alignment = 1
 
-[node name="Easy" type="Button" parent="MenuUI/DifficultyMenu"]
+[node name="Easy" type="Button" parent="MenuUI/DifficultyMenu" unique_id=446401271]
 layout_mode = 2
 text = "Easy  (1 path)"
 
-[node name="Normal" type="Button" parent="MenuUI/DifficultyMenu"]
+[node name="Normal" type="Button" parent="MenuUI/DifficultyMenu" unique_id=1585012379]
 layout_mode = 2
 text = "Normal  (2 paths)"
 
-[node name="Hard" type="Button" parent="MenuUI/DifficultyMenu"]
+[node name="Hard" type="Button" parent="MenuUI/DifficultyMenu" unique_id=623858222]
 layout_mode = 2
 text = "Hard  (3 paths)"
 
-[node name="Back" type="Button" parent="MenuUI/DifficultyMenu"]
+[node name="Back" type="Button" parent="MenuUI/DifficultyMenu" unique_id=895871883]
 layout_mode = 2
 text = "Back"
 

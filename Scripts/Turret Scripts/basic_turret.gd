@@ -33,8 +33,11 @@ enum projectile_enum {
 @export var bounce_velocity: float = 14.0
 var bounce_pad_base_y_scale: float
 var bounce_pad_tween: Tween
+@onready var bounce_sfx: AudioStreamPlayer3D = $BouncePad/BounceSFX
+
 
 var range_indicator: RangeIndicator
+
 
 
 func _ready() -> void:
@@ -139,6 +142,7 @@ func rotate_towards_target(delta):
 
 func _on_bounce_pad_body_entered(body: Node3D) -> void:
 	if body is CharacterBody3D and body.is_in_group("player"):
+		bounce_sfx.play()
 		body.velocity.y = bounce_velocity
 		_animate_bounce_pad()
 

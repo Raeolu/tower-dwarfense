@@ -147,9 +147,8 @@ transform = Transform3D(-0.8227946, -0.2553964, 0.5077221, 0.2702017, 0.6101415,
 light_angular_distance = 0.5
 shadow_enabled = true
 
-[node name="TerrainGenerator" type="Node3D" parent="." unique_id=2068567780 node_paths=PackedStringArray("spawn_paths")]
+[node name="TerrainGenerator" type="Node3D" parent="." unique_id=2068567780]
 script = ExtResource("1_i7ujp")
-spawn_paths = [NodePath("Path3D"), NodePath("Path3D2"), NodePath("Path3D3")]
 cells_per_side = 250
 cell_size = 1.0
 noise = SubResource("FastNoiseLite_po2ia")
@@ -248,10 +247,10 @@ power_generator = NodePath("../PowerGenerator")
 wave_spawner = NodePath("../WaveSpawner")
 win_screen = NodePath("../WinScreen")
 
-[node name="Killbox" parent="." node_paths=PackedStringArray("respawn_point") instance=ExtResource("19_killbox")]
+[node name="Killbox" parent="." unique_id=1468696456 node_paths=PackedStringArray("respawn_point") instance=ExtResource("19_killbox")]
 respawn_point = NodePath("../RespawnPoint")
 
-[node name="RespawnPoint" type="Marker3D" parent="."]
+[node name="RespawnPoint" type="Marker3D" parent="." unique_id=220103730]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 4)
 
 [editable path="PowerGenerator"]
