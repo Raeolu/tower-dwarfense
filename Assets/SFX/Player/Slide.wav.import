@@ -2,13 +2,13 @@
 
 importer="wav"
 type="AudioStreamWAV"
-uid="uid://bquf1f5t3w7fo"
-path="res://.godot/imported/Died.wav-7fe08916a78a94aab5b9cf8c6cf73cee.sample"
+uid="uid://cwo44riis5sr4"
+path="res://.godot/imported/Slide.wav-8886e8c1008a0cda424e032cdcbe862b.sample"
 
 [deps]
 
-source_file="res://Assets/SFX/Goblin/Died.wav"
-dest_files=["res://.godot/imported/Died.wav-7fe08916a78a94aab5b9cf8c6cf73cee.sample"]
+source_file="res://Assets/SFX/Player/Slide.wav"
+dest_files=["res://.godot/imported/Slide.wav-8886e8c1008a0cda424e032cdcbe862b.sample"]
 
 [params]
 
