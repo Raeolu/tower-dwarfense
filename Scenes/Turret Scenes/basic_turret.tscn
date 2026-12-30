@@ -33,10 +33,10 @@ projectile_spawn_position = NodePath("TurretModel/SuperStructure/ProjectileSpawn
 
 [node name="OutdatedTurret" parent="." unique_id=1166303638 instance=ExtResource("1_15scr")]
 
-[node name="Base" parent="OutdatedTurret" index="0" unique_id=807796014]
+[node name="Base" parent="OutdatedTurret" index="0" unique_id=414947310]
 visible = false
 
-[node name="Superstructure" parent="OutdatedTurret" index="1" unique_id=981618410]
+[node name="Superstructure" parent="OutdatedTurret" index="1" unique_id=1657954020]
 visible = false
 
 [node name="MainCollision" type="CollisionShape3D" parent="." unique_id=1037504565]

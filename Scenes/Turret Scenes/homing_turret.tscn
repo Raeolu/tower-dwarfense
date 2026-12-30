@@ -20,6 +20,7 @@ height = 0.22292757
 radius = 1.0053711
 
 [node name="HomingTurret" type="StaticBody3D" unique_id=532878938 node_paths=PackedStringArray("turret_base", "turret_superstructure", "range", "projectile_spawn_position")]
+collision_layer = 9
 script = ExtResource("1_1t74w")
 projectile_type = 2
 turret_base = NodePath("TD_Cannon_2_6_base")

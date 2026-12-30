@@ -20,6 +20,7 @@ radius = 0.375
 radius = 20.499
 
 [node name="ArtilleryTurret" type="StaticBody3D" unique_id=2130160680 node_paths=PackedStringArray("turret_base", "turret_superstructure", "range", "projectile_spawn_position")]
+collision_layer = 9
 script = ExtResource("1_705wg")
 projectile_type = 1
 turret_base = NodePath("TD_artillary_1_0_3/base")
@@ -44,10 +45,10 @@ shape = SubResource("CylinderShape3D_ncggm")
 [node name="artillery_turret" parent="." unique_id=1672878003 instance=ExtResource("1_edxbl")]
 visible = false
 
-[node name="Base" parent="artillery_turret" index="0" unique_id=1011777408]
+[node name="Base" parent="artillery_turret" index="0" unique_id=815349916]
 visible = false
 
-[node name="Superstructure" parent="artillery_turret" index="1" unique_id=2076565587]
+[node name="Superstructure" parent="artillery_turret" index="1" unique_id=92388361]
 visible = false
 
 [node name="Range" type="Area3D" parent="." unique_id=1487143841]
@@ -58,7 +59,7 @@ shape = SubResource("SphereShape3D_705wg")
 
 [node name="TD_artillary_1_0_3" parent="." unique_id=1561029779 instance=ExtResource("3_5w4ga")]
 
-[node name="ProjectileSpawnPosition" type="Node3D" parent="TD_artillary_1_0_3/Cannon" parent_id_path=PackedInt32Array(1561029779, 1525280141) index="0" unique_id=1794625566]
+[node name="ProjectileSpawnPosition" type="Node3D" parent="TD_artillary_1_0_3/Cannon" parent_id_path=PackedInt32Array(1561029779, 360037235) index="0" unique_id=1794625566]
 transform = Transform3D(0.32599148, 0, 2.3163088e-15, 0, 0.22777775, -0.23321183, 0, 0.23321183, 0.22777775, 0, 0.08995876, 0.3290281)
 
 [editable path="artillery_turret"]
